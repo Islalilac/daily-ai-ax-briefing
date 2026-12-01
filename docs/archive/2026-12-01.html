@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily AI/AX Briefing — 2026-12-01</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f6; --paper:#ffffff; --ink:#17181c; --mut:#6b7280;
+  --line:#e7e8ec; --accent:#4f46e5; --accent-soft:#eef0ff; --star:#e0a80d;
+  --tag:#eef1f6; --tagink:#3f4657;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+
+/* 신문 제호 */
+.masthead{text-align:center;padding:46px 0 20px;border-bottom:3px double var(--ink)}
+.masthead .kicker{font-size:12px;letter-spacing:4px;color:var(--mut);
+  text-transform:uppercase;margin-bottom:13px}
+.masthead h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;font-weight:700;
+  margin:0;letter-spacing:-1px}
+.masthead .date{margin-top:13px;color:#333;font-size:14px;font-family:Georgia,serif;font-style:italic}
+.masthead .date b{font-style:normal;font-weight:600}
+
+/* 툴바 */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.toolbar input[type=date],.search{font-family:inherit;font-size:13px;padding:8px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.search{min-width:220px}
+.tools a{font-size:13px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);color:var(--ink)}
+.tools a:hover{border-color:var(--accent);text-decoration:none}
+.tools a.disabled{opacity:.35;pointer-events:none}
+.tools a.latest{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 섹션 라벨 */
+.section-label{display:flex;align-items:center;gap:14px;margin:34px 0 14px;
+  font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.section-label .accent{color:var(--accent)}
+.section-label:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 총평 */
+.overview{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:14px;padding:20px 24px;margin:24px 0 0}
+.overview h2{margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent);font-weight:700}
+.overview p{margin:0;color:#2c2c2c;font-size:15.5px}
+
+/* TOP 5 MUST READ */
+.top5{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 26px;
+  box-shadow:0 4px 20px rgba(30,30,70,.05)}
+.t5{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.t5:last-child{border-bottom:none}
+.t5 .rank{font-family:Georgia,serif;font-size:36px;font-weight:700;line-height:1;
+  color:var(--accent);min-width:50px;text-align:center}
+.t5 .rbody{flex:1;min-width:0}
+.t5 .m5{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.t5 h4{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.t5 h4 a{color:var(--ink)}.t5 h4 a:hover{color:var(--accent)}
+.t5 .why5{font-size:13.5px;color:#4a5064;line-height:1.6}
+.t5 .why5 b{color:var(--accent)}
+
+/* 태그 · 별점 */
+.tag{background:var(--tag);color:var(--tagink);font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:6px;letter-spacing:.3px;text-transform:uppercase}
+.stars{color:var(--star);font-size:13px;letter-spacing:1px}
+.stars .off{color:#dcd9d0}
+.src{color:var(--mut);font-size:12px}
+
+/* 매거진 그리드 */
+.gridhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.filter-btn{cursor:pointer;font-size:12.5px;padding:6px 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--paper);color:var(--tagink);font-family:inherit;transition:.12s}
+.filter-btn:hover{border-color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.card:hover{box-shadow:0 8px 26px rgba(30,30,70,.09);border-color:#d6d9f0}
+.card .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.card h3{margin:2px 0 10px;font-size:19px;line-height:1.4;font-weight:800;letter-spacing:-.01em}
+.summary{margin:0 0 14px;color:#3a3a3a;font-size:14.5px;flex:1}
+.why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  padding:11px 14px;font-size:13.5px;color:#33385a}
+.why b{color:var(--accent)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:13px;
+  padding-top:12px;border-top:1px solid var(--line)}
+.readmore{font-size:12.5px;font-weight:700}.readmore:after{content:" \2192"}
+#noresult{display:none;color:var(--mut);text-align:center;padding:40px 0}
+
+footer{margin-top:50px;padding-top:22px;border-top:3px double var(--ink);
+  color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+
+@media (max-width:760px){
+  .masthead h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  .search{min-width:130px;flex:1}
+  .filters{margin-left:0;width:100%}
+  .t5 .rank{font-size:28px;min-width:38px}
+}
+@media print{
+  .toolbar,.filters,.readmore{display:none}
+  .card{break-inside:avoid;box-shadow:none}.top5{box-shadow:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">AX Strategy · Daily Intelligence</div>
+  <h1>The AI · AX Briefing</h1>
+  <div class="date"><b>2026년 12월 1일 화요일</b> · 총 30건 · 중요도순</div>
+</header>
+
+
+    <div class="toolbar">
+      <div class="tools">
+        <input type="date" value="2026-12-01" min="2026-07-01" max="2026-12-01" onchange="goDate(this.value)">
+        <a href="2026-11-30.html">◀ 이전</a><a class="disabled">다음 ▶</a>
+        <a class="latest" href="../index.html">최신</a>
+      </div>
+      <div class="tools">
+        <input type="text" class="search" id="q" placeholder="🔍 키워드 검색..." oninput="applyFilters()">
+      </div>
+    </div>
+    <script>
+      const DATES = ["2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26", "2026-09-25", "2026-09-24", "2026-09-23", "2026-09-22", "2026-09-21", "2026-09-20", "2026-09-19", "2026-09-18", "2026-09-17", "2026-09-16", "2026-09-15", "2026-09-14", "2026-09-13", "2026-09-12", "2026-09-11", "2026-09-10", "2026-09-09", "2026-09-08", "2026-09-07", "2026-09-06", "2026-09-05", "2026-09-04", "2026-09-03", "2026-09-02", "2026-09-01", "2026-08-31", "2026-08-30", "2026-08-29", "2026-08-28", "2026-08-27", "2026-08-26", "2026-08-25", "2026-08-24", "2026-08-23", "2026-08-22", "2026-08-21", "2026-08-20", "2026-08-19", "2026-08-18", "2026-08-17", "2026-08-16", "2026-08-15", "2026-08-14", "2026-08-13", "2026-08-12", "2026-08-11", "2026-08-10", "2026-08-09", "2026-08-08", "2026-08-07", "2026-08-06", "2026-08-05", "2026-08-04", "2026-08-03", "2026-08-02", "2026-08-01", "2026-07-31", "2026-07-30", "2026-07-29", "2026-07-28", "2026-07-27", "2026-07-26", "2026-07-25", "2026-07-24", "2026-07-23", "2026-07-22", "2026-07-21", "2026-07-20", "2026-07-19", "2026-07-18", "2026-07-17", "2026-07-16", "2026-07-15", "2026-07-14", "2026-07-13", "2026-07-12", "2026-07-11", "2026-07-10", "2026-07-09", "2026-07-08", "2026-07-07", "2026-07-06", "2026-07-05", "2026-07-04", "2026-07-03", "2026-07-02", "2026-07-01"];
+      const BASE = "";
+      function goDate(d){
+        if(!d) return;
+        if(DATES.includes(d)){ location.href = BASE + d + ".html"; }
+        else { alert("해당 날짜의 브리핑이 없습니다."); }
+      }
+    </script>
+
+<section class="overview">
+  <h2>오늘의 총평</h2>
+  <p>자동 요약이 실행되지 않아 수집·정렬 결과만 표시합니다. ANTHROPIC_API_KEY를 설정하면 Claude가 각 기사 요약과 AX전략팀 관점 분석을 생성합니다.</p>
+</section>
+
+<div id="top5wrap">
+  <div class="section-label"><span class="accent">TOP 5</span> · MUST READ</div>
+  <div class="top5">
+        <div class="t5">
+          <div class="rank">01</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">제민일보</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CSVEzTk1tSFRwOFpSU2VHSVY3cVBpaWF3YXpvYkxqZjBmRldmUXNNbERyX1RNV05CaWVsQWdHeVJqdUFJRGZ5Q1F3dHJyTXlXYmhVOWZkckMzMU1wdjJZNEw2bG51dw?oc=5" target="_blank" rel="noopener">금융위, AI 산업 육성에 연간 10조원 투입…인공지능 금융거래 시대 연다.</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">02</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">비즈월드</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5IMGNiNU96X1JhSUtRUTc3TDdES2lLUF9JZW8yRGRid1podkh3SW50aUdBWlRtMVc0ZklhSGtSeExQOEZiMVRRQV9XcmxVbThSTDgxVVVtTFJySkVocjVzcEo4c2syWWU1S3Z3?oc=5" target="_blank" rel="noopener">[금융 HOT 뉴스] 농협은행, 기업뱅킹에 생성형 ‘AI 에이전트’ 은행권 최초 도입</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">03</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">전자신문</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFB0bDNsUnJNeVRxOHp0UkNMWmlsSXpXWnZ4QVRBNGNoQ3I4TTQ3WDNzWHE0NHo3LXR5V21ncmJJN0VUOVNLV1cxQWV5Y1hPdw?oc=5" target="_blank" rel="noopener">지미션, &#x27;코리아 핀테크 위크 2026&#x27; 참가… AI 에이전트 &#x27;THE AND&#x27;로 금융권 협업 기업 지원</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">04</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">폴리뉴스 Polinews</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTFBCS3ZqRGxkY21NNHNieTJ0VkgzM0NqZ2o0cTFNVTlTOXZNMm9ZNFJTNFZuV3N3NnVIQVpvOGxad1N1Q2NSd0hWUTg3ZzNTdDB3ckNRbElJTkxERGtXQW9mbmM2dUFYckNXa3B4ejhB?oc=5" target="_blank" rel="noopener">NH농협은행, 은행권 최초 기업뱅킹 AI 에이전트 도입…기업금융 디지털 전환 가속</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">05</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+              <span class="src">지디넷코리아</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1TDd4eGJhczRIRzM5OWJXUGZHd2xtVVNwWUJnWnhtSHRRLWJ3R1NzejEtVGJmcDNTYjd1NjFXRzloMlR6TFY5VjByRHlucUs1U1FySnhB?oc=5" target="_blank" rel="noopener">DMK, &#x27;2026 인공지능의 밤’ 개최…&quot;기업 AX·AI 에이전트 전략 제시&quot;</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+          </div>
+        </div></div>
+</div>
+
+<div class="section-label gridhead">
+  전체 브리핑
+  <div class="filters"><button class="filter-btn active" data-cat="all">전체 30</button><button class="filter-btn" data-cat="AI Agent">AI Agent 25</button><button class="filter-btn" data-cat="금융 AI">금융 AI 3</button><button class="filter-btn" data-cat="AI">AI 2</button></div>
+</div>
+<div class="grid">
+
+    <article class="card is-top5" data-category="금융 AI" data-text="금융위, ai 산업 육성에 연간 10조원 투입…인공지능 금융거래 시대 연다. 금융위, ai 산업 육성에 연간 10조원 투입…인공지능 금융거래 시대 연다. 제민일보 금융위 국민성장펀드로 ai 산업에 매년 10조 이상 지원, 망분리 규제도 완화 비즈니스포스트 금융위, ai산업에 매년 10조원 이상 지원…금융권 망분리 완화 연합뉴스 사람대신 결제하는 ai…‘지급지시업’으로 에이전틱 커머스 길 튼다 지디넷코리아 국민성장펀드, ai 산업에  (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. 금융 ai 제민일보">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>금융위, AI 산업 육성에 연간 10조원 투입…인공지능 금융거래 시대 연다.</h3>
+      <p class="summary">금융위, AI 산업 육성에 연간 10조원 투입…인공지능 금융거래 시대 연다. 제민일보 금융위 국민성장펀드로 AI 산업에 매년 10조 이상 지원, 망분리 규제도 완화 비즈니스포스트 금융위, AI산업에 매년 10조원 이상 지원…금융권 망분리 완화 연합뉴스 사람대신 결제하는 AI…‘지급지시업’으로 에이전틱 커머스 길 튼다 지디넷코리아 국민성장펀드, AI 산업에 </p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">제민일보 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CSVEzTk1tSFRwOFpSU2VHSVY3cVBpaWF3YXpvYkxqZjBmRldmUXNNbERyX1RNV05CaWVsQWdHeVJqdUFJRGZ5Q1F3dHJyTXlXYmhVOWZkckMzMU1wdjJZNEw2bG51dw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI" data-text="[금융 hot 뉴스] 농협은행, 기업뱅킹에 생성형 ‘ai 에이전트’ 은행권 최초 도입 [금융 hot 뉴스] 농협은행, 기업뱅킹에 생성형 ‘ai 에이전트’ 은행권 최초 도입 비즈월드 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai 비즈월드">
+      <div class="top">
+        <span class="tag">AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>[금융 HOT 뉴스] 농협은행, 기업뱅킹에 생성형 ‘AI 에이전트’ 은행권 최초 도입</h3>
+      <p class="summary">[금융 HOT 뉴스] 농협은행, 기업뱅킹에 생성형 ‘AI 에이전트’ 은행권 최초 도입 비즈월드</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">비즈월드 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5IMGNiNU96X1JhSUtRUTc3TDdES2lLUF9JZW8yRGRid1podkh3SW50aUdBWlRtMVc0ZklhSGtSeExQOEZiMVRRQV9XcmxVbThSTDgxVVVtTFJySkVocjVzcEo4c2syWWU1S3Z3?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="지미션, &#x27;코리아 핀테크 위크 2026&#x27; 참가… ai 에이전트 &#x27;the and&#x27;로 금융권 협업 기업 지원 지미션, &#x27;코리아 핀테크 위크 2026&#x27; 참가… ai 에이전트 &#x27;the and&#x27;로 금융권 협업 기업 지원 전자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>지미션, &#x27;코리아 핀테크 위크 2026&#x27; 참가… AI 에이전트 &#x27;THE AND&#x27;로 금융권 협업 기업 지원</h3>
+      <p class="summary">지미션, &#x27;코리아 핀테크 위크 2026&#x27; 참가… AI 에이전트 &#x27;THE AND&#x27;로 금융권 협업 기업 지원 전자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFB0bDNsUnJNeVRxOHp0UkNMWmlsSXpXWnZ4QVRBNGNoQ3I4TTQ3WDNzWHE0NHo3LXR5V21ncmJJN0VUOVNLV1cxQWV5Y1hPdw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="nh농협은행, 은행권 최초 기업뱅킹 ai 에이전트 도입…기업금융 디지털 전환 가속 nh농협은행, 은행권 최초 기업뱅킹 ai 에이전트 도입…기업금융 디지털 전환 가속 폴리뉴스 polinews (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 폴리뉴스 polinews">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>NH농협은행, 은행권 최초 기업뱅킹 AI 에이전트 도입…기업금융 디지털 전환 가속</h3>
+      <p class="summary">NH농협은행, 은행권 최초 기업뱅킹 AI 에이전트 도입…기업금융 디지털 전환 가속 폴리뉴스 Polinews</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">폴리뉴스 Polinews · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibkFVX3lxTFBCS3ZqRGxkY21NNHNieTJ0VkgzM0NqZ2o0cTFNVTlTOXZNMm9ZNFJTNFZuV3N3NnVIQVpvOGxad1N1Q2NSd0hWUTg3ZzNTdDB3ckNRbElJTkxERGtXQW9mbmM2dUFYckNXa3B4ejhB?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="dmk, &#x27;2026 인공지능의 밤’ 개최…&quot;기업 ax·ai 에이전트 전략 제시&quot; dmk, &#x27;2026 인공지능의 밤’ 개최…&quot;기업 ax·ai 에이전트 전략 제시&quot; 지디넷코리아 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 지디넷코리아">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>DMK, &#x27;2026 인공지능의 밤’ 개최…&quot;기업 AX·AI 에이전트 전략 제시&quot;</h3>
+      <p class="summary">DMK, &#x27;2026 인공지능의 밤’ 개최…&quot;기업 AX·AI 에이전트 전략 제시&quot; 지디넷코리아</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">지디넷코리아 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1TDd4eGJhczRIRzM5OWJXUGZHd2xtVVNwWUJnWnhtSHRRLWJ3R1NzejEtVGJmcDNTYjd1NjFXRzloMlR6TFY5VjByRHlucUs1U1FySnhB?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="포시에스, 디지털문서 ax 콘퍼런스서 ai 에이전트 플랫폼 공개 포시에스, 디지털문서 ax 콘퍼런스서 ai 에이전트 플랫폼 공개 전자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>포시에스, 디지털문서 AX 콘퍼런스서 AI 에이전트 플랫폼 공개</h3>
+      <p class="summary">포시에스, 디지털문서 AX 콘퍼런스서 AI 에이전트 플랫폼 공개 전자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTc2NFd0ZXdXBBc3FMLVc2Y19zSjR1U01ZNUFyNXpjX0EzNUp4ZU1qNFBRMWtkTnFWdVljSVJfMWM1WlJicUpiWnJ1ZUNZQQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="계좌이체부터 보험 가입까지…금융위, ai 에이전트 실증 추진 계좌이체부터 보험 가입까지…금융위, ai 에이전트 실증 추진 파이낸셜포스트 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 파이낸셜포스트">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>계좌이체부터 보험 가입까지…금융위, AI 에이전트 실증 추진</h3>
+      <p class="summary">계좌이체부터 보험 가입까지…금융위, AI 에이전트 실증 추진 파이낸셜포스트</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">파이낸셜포스트 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE1VY04zemlRVjBLMUhYS2NFM0RCZkxEOHBvNHZwZWFESThVeEd5NUhiUmphSG50QlM2bTNzeVJ2LWRnNy1QRG9qdEJtdG5naXhxaUFfaE5GeHNlNDJNM3NmcHlGaUhpMFdCcERvbFRWMnlJU3NO?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="nh농협은행, 기업뱅킹에 ai 에이전트 도입…대화로 금융정보 조회 nh농협은행, 기업뱅킹에 ai 에이전트 도입…대화로 금융정보 조회 우리경제신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 우리경제신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>NH농협은행, 기업뱅킹에 AI 에이전트 도입…대화로 금융정보 조회</h3>
+      <p class="summary">NH농협은행, 기업뱅킹에 AI 에이전트 도입…대화로 금융정보 조회 우리경제신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">우리경제신문 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9DRTJoVnhkLXQyeEVfUTFvbmJuMUdUcjNNMGNQOVZycmNFLW1MMzFObVV1NXV1REFCb05XWGJsOUE0VGlSS0JJNTBuUkZVSXB3UF9OVGxiVE0?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="[디지털문서 ax 콘퍼런스 2026] 사이냅소프트, 기업 문서 ai 에이전트가 쓰는 데이터로 [디지털문서 ax 콘퍼런스 2026] 사이냅소프트, 기업 문서 ai 에이전트가 쓰는 데이터로 전자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>[디지털문서 AX 콘퍼런스 2026] 사이냅소프트, 기업 문서 AI 에이전트가 쓰는 데이터로</h3>
+      <p class="summary">[디지털문서 AX 콘퍼런스 2026] 사이냅소프트, 기업 문서 AI 에이전트가 쓰는 데이터로 전자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTbnFvVWFId2F5MkhqM3ZLUUZPbHNwS2RsSjBid1N2YjJVN2h5U1lTLW9DNDYyVTZxd0s3eVJubVFhMkhWbDVlejlpQnZpQQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="기업금융도 ai 시대… nh농협은행, ai 에이전트 첫 도입 기업금융도 ai 시대… nh농협은행, ai 에이전트 첫 도입 www.dt.co.kr (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent www.dt.co.kr">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>기업금융도 AI 시대… NH농협은행, AI 에이전트 첫 도입</h3>
+      <p class="summary">기업금융도 AI 시대… NH농협은행, AI 에이전트 첫 도입 www.dt.co.kr</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">www.dt.co.kr · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ZbmxoRTVpRlM1Vnd0VEpEMTRQbHdFSGhqQktYeHF2bmhxYThIbmwybnBvSHoxb3ZYbXJnNnJzVHcxMFJIcWd2T1ZBWTVnQQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="[단독] 김혜정 위대한상상 대표 “이달 내 통합 결제 도입…ai 에이전트도 대비” [단독] 김혜정 위대한상상 대표 “이달 내 통합 결제 도입…ai 에이전트도 대비” 전자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>[단독] 김혜정 위대한상상 대표 “이달 내 통합 결제 도입…AI 에이전트도 대비”</h3>
+      <p class="summary">[단독] 김혜정 위대한상상 대표 “이달 내 통합 결제 도입…AI 에이전트도 대비” 전자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBlV1ozdzRnTXpETlJmdThuWlJ2YzNacy1NVFJYd290d093OVNGTDRTdy14Q1RHc1JxM1RlV0tvMF9pR2lyejY3SXlKbzBlQQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="nh농협은행, 은행권 최초 기업뱅킹 ‘ai agent’ 도입 nh농협은행, 은행권 최초 기업뱅킹 ‘ai agent’ 도입 한국금융경제신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 한국금융경제신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>NH농협은행, 은행권 최초 기업뱅킹 ‘AI Agent’ 도입</h3>
+      <p class="summary">NH농협은행, 은행권 최초 기업뱅킹 ‘AI Agent’ 도입 한국금융경제신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">한국금융경제신문 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5lbXFHNWtDbEhlZy0yZ1IzQWxSX3U3UEUwOXU2bUsyN00wdUVqdm1Uanl6NFN5ZWxoRXpvMDI5RnQzRkRqd3VRQ3F4dmZvdnVpTDlyWTBKQjdIaHVCZWVCMTFueFpuZkZZQUNMOdIBcEFVX3lxTE1majFqdXplMHowS0VFaGUzMHA4MFBxb3dKRDJjVmYzbGx4ajdhRElyYlRjN1ZWMUxUWFlqZkdLNDBFd2pEYnVGOHE0eDNQQUVvbkNtOVJuSE9JSFpFcmFZT0Ezc1dUelBTUm1nU2k3bmE?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="금융권, 장애 아동·청소년 대상 나눔 실천·기업뱅킹 ‘ai agent’ 서비스 도입·사회연대금융 성과공유회 개최·‘코리아 핀테크 위크’ 참가 금융권, 장애 아동·청소년 대상 나눔 실천·기업뱅킹 ‘ai agent’ 서비스 도입·사회연대금융 성과공유회 개최·‘코리아 핀테크 위크’ 참가 여성소비자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 여성소비자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융권, 장애 아동·청소년 대상 나눔 실천·기업뱅킹 ‘AI Agent’ 서비스 도입·사회연대금융 성과공유회 개최·‘코리아 핀테크 위크’ 참가</h3>
+      <p class="summary">금융권, 장애 아동·청소년 대상 나눔 실천·기업뱅킹 ‘AI Agent’ 서비스 도입·사회연대금융 성과공유회 개최·‘코리아 핀테크 위크’ 참가 여성소비자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">여성소비자신문 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE8zaDJScnEwQ1plUzRaWFdkLWN4cFowVjd6VFdRaXBBeXgyUF95VW5QT1dWVmt0N1EtSjY2c0FuSUZaYnJxdXJBWjA3dlNSU3ZSOFNJUXB1MTFrdjZZbVdxY0NFQm1YZw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="한국딥러닝, 블록형 ai 에이전트 플랫폼 &#x27;딥 허브&#x27; 출시 한국딥러닝, 블록형 ai 에이전트 플랫폼 &#x27;딥 허브&#x27; 출시 전자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>한국딥러닝, 블록형 AI 에이전트 플랫폼 &#x27;딥 허브&#x27; 출시</h3>
+      <p class="summary">한국딥러닝, 블록형 AI 에이전트 플랫폼 &#x27;딥 허브&#x27; 출시 전자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5NN0lDSzZ0dk1Qa0ZDbWpFSTUtNW52WGwxT0txVGpETTRIR0oyNU40dnJlV1pNUl9iTmNiTGJQUkNmU0xrOTZqSkdHOVNjUQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI" data-text="nh농협은행, 기업뱅킹에 생성형 ai 기반 &#x27;ai 에이전트&#x27; 도입 nh농협은행, 기업뱅킹에 생성형 ai 기반 &#x27;ai 에이전트&#x27; 도입 뉴스드림 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai 뉴스드림">
+      <div class="top">
+        <span class="tag">AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>NH농협은행, 기업뱅킹에 생성형 AI 기반 &#x27;AI 에이전트&#x27; 도입</h3>
+      <p class="summary">NH농협은행, 기업뱅킹에 생성형 AI 기반 &#x27;AI 에이전트&#x27; 도입 뉴스드림</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">뉴스드림 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1IOF9VLTlFaVJHcXFoaUlqUEw4cTM1bkN5NlRPV0RkZHVseVFFNHE3bU9qdkJsTklRNXNuV3plZkV1S0hGbXYyWm9ubGdlZHlGaFZsODBOdjdDc3lqcWlHX0dzMUhxR3ZMR3hN0gFuQVVfeXFMTUVWYVFBWE5oN0FBX0tmbnhUOVVBT24xZGpkZ0FmUXdycHRPdnM1aXd1emNqMEdDbDhqOHBzQVkzMFN0a1gtd2xsX2lzVWZoV2FkZHV1R0JHYjc1bjlERFhPSFlfOWVVbGFTdVRKdGc?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="금융위, ai 에이전트 &#x27;지급지시업&#x27; 신설…망분리 규제 해제도 추진 금융위, ai 에이전트 &#x27;지급지시업&#x27; 신설…망분리 규제 해제도 추진 세계비즈 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 세계비즈">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융위, AI 에이전트 &#x27;지급지시업&#x27; 신설…망분리 규제 해제도 추진</h3>
+      <p class="summary">금융위, AI 에이전트 &#x27;지급지시업&#x27; 신설…망분리 규제 해제도 추진 세계비즈</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">세계비즈 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9jTWs1SXo1WmxvWUNPWGhHdzdxdm1JWWp5Ni1GNzdJWXlJZTNEc182emc3dmlZSmRWNXk0cnIwTWJnb3U3ZnZVYzdSSWVaZ3FhRFpEcHh0aTFCV0dlOEd6UmwzbF8?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="금융위, 금융권 ai 에이전트 실증 추진…내년 상반기 규제 정비 금융위, 금융권 ai 에이전트 실증 추진…내년 상반기 규제 정비 sbs biz (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent sbs biz">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융위, 금융권 AI 에이전트 실증 추진…내년 상반기 규제 정비</h3>
+      <p class="summary">금융위, 금융권 AI 에이전트 실증 추진…내년 상반기 규제 정비 SBS Biz</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">SBS Biz · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBIRUY5UzBkSlBKS2tKbE5VcVFZclgyS2xMLWVGNi15NzRVUHNqX0dqWjdxRkk1N19pWTFWcXNqakF2SjJ2RG5Cb254RE1yaENwTGFN0gFYQVVfeXFMTWhNSElMbjFVUGFkWTlMVUx0QzdYM3RmQjY2RmdmWEhYU3pCNmlaVW5rUTl3ZFRwVHlkaG80Q21hcUVoU00tTlJKci1vV0JkRV9WbDhVd2k0Rg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="클라우데라, 데이터 옮기지 않고 ai 에이전트 활용하는 &#x27;마우이&#x27; 출시 클라우데라, 데이터 옮기지 않고 ai 에이전트 활용하는 &#x27;마우이&#x27; 출시 전자신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>클라우데라, 데이터 옮기지 않고 AI 에이전트 활용하는 &#x27;마우이&#x27; 출시</h3>
+      <p class="summary">클라우데라, 데이터 옮기지 않고 AI 에이전트 활용하는 &#x27;마우이&#x27; 출시 전자신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFB6emZ5U2h3eFlDNWJXQVVLQUF4ZmxWd2ZEdTdZaUp3TW5qdWp6RHJmSnZCd2QzUmI0NmdRZ3JGZHpmVzZoUkMzd1g2aXlpQQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="nh농협은행, 기업뱅킹에 생성형 ai 기반 ‘ai agent’ 서비스 도입 nh농협은행, 기업뱅킹에 생성형 ai 기반 ‘ai agent’ 서비스 도입 퍼블릭뉴스통신 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 퍼블릭뉴스통신">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>NH농협은행, 기업뱅킹에 생성형 AI 기반 ‘AI Agent’ 서비스 도입</h3>
+      <p class="summary">NH농협은행, 기업뱅킹에 생성형 AI 기반 ‘AI Agent’ 서비스 도입 퍼블릭뉴스통신</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">퍼블릭뉴스통신 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFBOUVpxbmcwUms5M0R1Z2hIQmRYLXNvOVBhZnNqdkNMSVRwWkpCVHNhOXU2ZmYydTRsVTd2WnJZd3FQSnNNUlU0S1VhU3lFNFZJVHVIbmktRjFrSVZKM2NTN1Z4WU5Rcy1YWWNz?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="엠클라우드브리지, ai agent 도입부터 poc까지 기업 ax 전환 실전 전략 웨비나 개최 엠클라우드브리지, ai agent 도입부터 poc까지 기업 ax 전환 실전 전략 웨비나 개최 헬로티 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 헬로티">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>엠클라우드브리지, AI Agent 도입부터 PoC까지 기업 AX 전환 실전 전략 웨비나 개최</h3>
+      <p class="summary">엠클라우드브리지, AI Agent 도입부터 PoC까지 기업 AX 전환 실전 전략 웨비나 개최 헬로티</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">헬로티 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBNdzBKVjhiYl9MNWNvV05XNzVNZklqQlMza0p4dDUwMUpHQWg3ZGx5RlFmaURQWkRzQmtSOThaUmZfR2o2aV9kMHMtSUdvZ2cwejUyTTVONGw3NTY0dHBj?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="기업 조직·승인 절차 꿰뚫는 ai 에이전트 나온다… 크루온에이아이·모티프 기술 협력 기업 조직·승인 절차 꿰뚫는 ai 에이전트 나온다… 크루온에이아이·모티프 기술 협력 디지털데일리 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 디지털데일리">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>기업 조직·승인 절차 꿰뚫는 AI 에이전트 나온다… 크루온에이아이·모티프 기술 협력</h3>
+      <p class="summary">기업 조직·승인 절차 꿰뚫는 AI 에이전트 나온다… 크루온에이아이·모티프 기술 협력 디지털데일리</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">디지털데일리 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1EUTdxT1ZGWjF4cnFZdjhrcXVYVkhTSzV3TFp6NTctSlhsMVlNMnNCcEVRYktTcUYyeFlwVXV6MzJzREdya24zTXgxSHhnSmpHT1pqNDduRlZoczdTX3ZLWE1JX1Y?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="코난테크놀로지, kaist 제조 ai 행사서 &#x27;ai 에이전트 도입 4단계&#x27; 제시 코난테크놀로지, kaist 제조 ai 행사서 &#x27;ai 에이전트 도입 4단계&#x27; 제시 아이뉴스24 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 아이뉴스24">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>코난테크놀로지, KAIST 제조 AI 행사서 &#x27;AI 에이전트 도입 4단계&#x27; 제시</h3>
+      <p class="summary">코난테크놀로지, KAIST 제조 AI 행사서 &#x27;AI 에이전트 도입 4단계&#x27; 제시 아이뉴스24</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">아이뉴스24 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5UN3E4cVRnRmMxQ0xmNVhVdEMtWEd3RWRDT1Iza3ZUM1NZWkF1QUJMSUlBaHhpRG1GZXU1bkRvSEZJOGIxNGJNRVpnaw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="5대 은행 첫 70년대생 행장…kb금융, `서기원 카드`로 세대교체·ai 전환 승부수 5대 은행 첫 70년대생 행장…kb금융, `서기원 카드`로 세대교체·ai 전환 승부수 매일신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. 금융 ai 매일신문">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>5대 은행 첫 70년대생 행장…KB금융, `서기원 카드`로 세대교체·AI 전환 승부수</h3>
+      <p class="summary">5대 은행 첫 70년대생 행장…KB금융, `서기원 카드`로 세대교체·AI 전환 승부수 매일신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">매일신문 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5kYlRnY1FKaUdvTXM1STB5VzhWc0RJOUswQlFMYU1XckNqWnJxUFhBbVM4cGt3T19aNDNncE5sMVRkYkE1OHVuWmdKYWhwSFJBVXRjSzd1V1ByeVllQUpMZmJR?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="“이번 달 출금 내역 보여줘”…nh농협은행, 기업뱅킹에 ai 에이전트 서비스 도입 “이번 달 출금 내역 보여줘”…nh농협은행, 기업뱅킹에 ai 에이전트 서비스 도입 더퍼블릭 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 더퍼블릭">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>“이번 달 출금 내역 보여줘”…NH농협은행, 기업뱅킹에 AI 에이전트 서비스 도입</h3>
+      <p class="summary">“이번 달 출금 내역 보여줘”…NH농협은행, 기업뱅킹에 AI 에이전트 서비스 도입 더퍼블릭</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">더퍼블릭 · 2026-11-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9YX3A2ZFVFMW9sZ3VvbS1wd3djWVdwWEpXdG1OUGRQOHdiaE0ycUdrQ3JyVzR2VXlNTmxLVTItZ2IyRks1cHdYU3ppd1pzNmQzdFpOSzd3ZmlyVERNWmRaUXRVQk92ZnhGa0xZ0gFvQVVfeXFMT2x4eTlXZ196ODFKOG1taVhkM1RtWjduZUtQaGdzUGs1WE5uYUJZLVRHU09QTEhMMGZvdTRJQVB6Y0lFY3BBX1FBcFM4M0JKRS1Fa3dPZTNFSElWR2VaSndsQ2pZY2dpcDVpX1VwT3Fj?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="금융권 ai 전환 속도 낸다⋯망분리·데이터 규제 손질 금융권 ai 전환 속도 낸다⋯망분리·데이터 규제 손질 아이뉴스24 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. 금융 ai 아이뉴스24">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융권 AI 전환 속도 낸다⋯망분리·데이터 규제 손질</h3>
+      <p class="summary">금융권 AI 전환 속도 낸다⋯망분리·데이터 규제 손질 아이뉴스24</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">아이뉴스24 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE9MMXRHc0RmRGhKeXdzWWF1bDlVVXdNcEFGUlp3anR2MUp3MGR2SjRnRnd3dnVsSGlkZUlVSktMUlJoOTRabzk3Z0dUdw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="데이터 외부 반출 없이 ai 에이전트 활용…클라우데라 ‘마우이’ 출시 데이터 외부 반출 없이 ai 에이전트 활용…클라우데라 ‘마우이’ 출시 디지털데일리 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 디지털데일리">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>데이터 외부 반출 없이 AI 에이전트 활용…클라우데라 ‘마우이’ 출시</h3>
+      <p class="summary">데이터 외부 반출 없이 AI 에이전트 활용…클라우데라 ‘마우이’ 출시 디지털데일리</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">디지털데일리 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE51T1hXOEM1eVVna25TbWJJaTBfRVRPVUhzS29Ld19xamJEX0FseTlHclJ1TmU1YXNxaHFtb21XT3NSU1FBcDRLdDNjdzdkS1lDLVZTUm5iNGpJZ1dyNEtzVUtBd2Q?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="금융위, ai 투자 늘리고 금융권 활용 규제 손질 금융위, ai 투자 늘리고 금융권 활용 규제 손질 한국보험신문 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 한국보험신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융위, AI 투자 늘리고 금융권 활용 규제 손질</h3>
+      <p class="summary">금융위, AI 투자 늘리고 금융권 활용 규제 손질 한국보험신문</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">한국보험신문 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5KalpuUlNKRlkxc2FqbEZuUjJjQUNGQnllWEU1dm5NQ3dGOVlPeWZBSEhha0xDS283MHduNkdubG0tWmVIVmR5RW1sdFZpNG9UMUhETWRNWHJSeFhqWDRDX1FyTzNVTWhYaGNB0gFvQVVfeXFMTlZRbWI5Q3ZPRkQzeVlkLXZzV0w3enJjRkhVcHZKbGVqdWJrSkRDNk1HUk9JR3ZhNHh4UUVjYXhSSWVET3dvWHdlZlZYUG5tb21DZjBhYVdsanZ0aThCS3dQZkdqWWdwTC1ORGh1SjhJ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="금융권 &#x27;ai 에이전트 결제&#x27; 길 열린다 … 망분리 완화·지급지시업 신설 추진 금융권 &#x27;ai 에이전트 결제&#x27; 길 열린다 … 망분리 완화·지급지시업 신설 추진 뉴데일리 경제 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 뉴데일리 경제">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융권 &#x27;AI 에이전트 결제&#x27; 길 열린다 … 망분리 완화·지급지시업 신설 추진</h3>
+      <p class="summary">금융권 &#x27;AI 에이전트 결제&#x27; 길 열린다 … 망분리 완화·지급지시업 신설 추진 뉴데일리 경제</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">뉴데일리 경제 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5CeW9KSFNha2xpWUYzeUJNMldnUGZMSXJCQzBLdDFLanVldWpITTE4UlBVSm14V3V2YS1pLTRhZUxnRG53QldEUVA2ZG5vMlZ2WkF1SGsyck1NWHBlTHEyMXBDWjktNVFrR2tZTW4wY2lMN25YR1Mtd0NfUdIBgAFBVV95cUxQQS1vc290VjFzTTZWbWV1eEI5bVYyd1JJbHhjTVBrS1dpRnFLOVNpMEk4QXpwTERjMU1ydk5MV2tONERxTGJwWVY1RGpVanFtRUVveE90YXJ3V21KY1h4bXBDYm1uaUs1U3djcGU0Z3VPZzFaaEtWLTgyc19GendaRw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="한국딥러닝, ai 에이전트 플랫폼 ‘딥 허브’ 선봬…전사 ax 확장 지원 한국딥러닝, ai 에이전트 플랫폼 ‘딥 허브’ 선봬…전사 ax 확장 지원 테크월드 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 테크월드">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>한국딥러닝, AI 에이전트 플랫폼 ‘딥 허브’ 선봬…전사 AX 확장 지원</h3>
+      <p class="summary">한국딥러닝, AI 에이전트 플랫폼 ‘딥 허브’ 선봬…전사 AX 확장 지원 테크월드</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">테크월드 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1pcHBvUzl6b0p6WUdRc3FEc25jYUx4ajdsX1A1VHpITkFTdTdhTGVPNDdDekdpRXFjVjNHbUZOOFh2MXNXRkdNcTE0XzYyMlc4YktHbDMyVFR4LXQyRVJOc1lDdHI4M3ZG?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="내년부터 &#x27;ai 에이전트&#x27; 시대 열린다..계좌이체부터 차보험 추천·가입까지 내년부터 &#x27;ai 에이전트&#x27; 시대 열린다..계좌이체부터 차보험 추천·가입까지 머니투데이 (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. anthropic_api_key 설정 시 ax전략팀 관점 분석이 생성됩니다. ai agent 머니투데이">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>내년부터 &#x27;AI 에이전트&#x27; 시대 열린다..계좌이체부터 차보험 추천·가입까지</h3>
+      <p class="summary">내년부터 &#x27;AI 에이전트&#x27; 시대 열린다..계좌이체부터 차보험 추천·가입까지 머니투데이</p>
+      <div class="why"><b>AX전략팀 관점</b> · (자동 분석 미실행) 제목·출처 기준 관련 기사입니다. ANTHROPIC_API_KEY 설정 시 AX전략팀 관점 분석이 생성됩니다.</div>
+      <div class="meta">
+        <span class="src">머니투데이 · 2026-12-01</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFA3bFdVLUJ4QmlYQXJLc0pJNFlCeWlWWkhLdWJnQTUwNzRuaWkyQWRzUFdMQXRsTHRRSXVLUGhTOEVVY0pnMHhXREU4MTRienNtdmRVN2E4c181WFRTbC1pZGo4dXIyU0F0eDlZ0gFwQVVfeXFMTlRTc3J0bUp0dUxfaHplanMydWNtY2tPSC1VWjl1WXQzbVFuNmZyMEFfYzdvaTQ4ekpLLWR3ak1RS2liS1VjcWtrVXB5V2ZGQ0V1dXhxT1Z3cUxwVjQ0Qm0xbFV3bUJGQkV2eDBRcUdnbg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+</div>
+<div id="noresult">조건에 맞는 기사가 없습니다.</div>
+
+<footer>
+  THE AI · AX BRIEFING · 매일 자동 갱신 · powered by Gemini<br>
+  최종 생성 2026-12-01 19:20
+</footer>
+
+
+<script>
+  let curCat = 'all';
+  function applyFilters(){
+    const q = (document.getElementById('q').value || '').toLowerCase().trim();
+    const filtering = (curCat !== 'all') || (q !== '');
+    const t5 = document.getElementById('top5wrap');
+    if(t5) t5.style.display = filtering ? 'none' : '';
+    let shown = 0;
+    document.querySelectorAll('.card').forEach(function(c){
+      const okCat = curCat === 'all' || c.dataset.category === curCat;
+      const okQ = !q || (c.dataset.text || '').includes(q);
+      let show = okCat && okQ;
+      // 기본 화면에서는 TOP5 기사는 그리드에서 숨겨 중복 방지 (필터 시엔 함께 검색)
+      if(!filtering && c.classList.contains('is-top5')) show = false;
+      c.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    document.getElementById('noresult').style.display = (filtering && shown===0) ? 'block' : 'none';
+  }
+  document.querySelectorAll('.filter-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      curCat = b.dataset.cat;
+      applyFilters();
+    });
+  });
+  document.addEventListener('DOMContentLoaded', applyFilters);
+</script>
+
+</div></body></html>
