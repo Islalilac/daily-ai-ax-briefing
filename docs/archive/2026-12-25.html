@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily AI/AX Briefing — 2026-12-25</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f6; --paper:#ffffff; --ink:#17181c; --mut:#6b7280;
+  --line:#e7e8ec; --accent:#4f46e5; --accent-soft:#eef0ff; --star:#e0a80d;
+  --tag:#eef1f6; --tagink:#3f4657;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+
+/* 신문 제호 */
+.masthead{text-align:center;padding:46px 0 20px;border-bottom:3px double var(--ink)}
+.masthead .kicker{font-size:12px;letter-spacing:4px;color:var(--mut);
+  text-transform:uppercase;margin-bottom:13px}
+.masthead h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;font-weight:700;
+  margin:0;letter-spacing:-1px}
+.masthead .date{margin-top:13px;color:#333;font-size:14px;font-family:Georgia,serif;font-style:italic}
+.masthead .date b{font-style:normal;font-weight:600}
+
+/* 툴바 */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.toolbar input[type=date],.search{font-family:inherit;font-size:13px;padding:8px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.search{min-width:220px}
+.tools a{font-size:13px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);color:var(--ink)}
+.tools a:hover{border-color:var(--accent);text-decoration:none}
+.tools a.disabled{opacity:.35;pointer-events:none}
+.tools a.latest{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 섹션 라벨 */
+.section-label{display:flex;align-items:center;gap:14px;margin:34px 0 14px;
+  font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.section-label .accent{color:var(--accent)}
+.section-label:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 총평 */
+.overview{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:14px;padding:20px 24px;margin:24px 0 0}
+.overview h2{margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent);font-weight:700}
+.overview p{margin:0;color:#2c2c2c;font-size:15.5px}
+
+/* TOP 5 MUST READ */
+.top5{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 26px;
+  box-shadow:0 4px 20px rgba(30,30,70,.05)}
+.t5{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.t5:last-child{border-bottom:none}
+.t5 .rank{font-family:Georgia,serif;font-size:36px;font-weight:700;line-height:1;
+  color:var(--accent);min-width:50px;text-align:center}
+.t5 .rbody{flex:1;min-width:0}
+.t5 .m5{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.t5 h4{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.t5 h4 a{color:var(--ink)}.t5 h4 a:hover{color:var(--accent)}
+.t5 .why5{font-size:13.5px;color:#4a5064;line-height:1.6}
+.t5 .why5 b{color:var(--accent)}
+
+/* 태그 · 별점 */
+.tag{background:var(--tag);color:var(--tagink);font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:6px;letter-spacing:.3px;text-transform:uppercase}
+.stars{color:var(--star);font-size:13px;letter-spacing:1px}
+.stars .off{color:#dcd9d0}
+.src{color:var(--mut);font-size:12px}
+
+/* 매거진 그리드 */
+.gridhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.filter-btn{cursor:pointer;font-size:12.5px;padding:6px 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--paper);color:var(--tagink);font-family:inherit;transition:.12s}
+.filter-btn:hover{border-color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.card:hover{box-shadow:0 8px 26px rgba(30,30,70,.09);border-color:#d6d9f0}
+.card .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.card h3{margin:2px 0 10px;font-size:19px;line-height:1.4;font-weight:800;letter-spacing:-.01em}
+.summary{margin:0 0 14px;color:#3a3a3a;font-size:14.5px;flex:1}
+.why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  padding:11px 14px;font-size:13.5px;color:#33385a}
+.why b{color:var(--accent)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:13px;
+  padding-top:12px;border-top:1px solid var(--line)}
+.readmore{font-size:12.5px;font-weight:700}.readmore:after{content:" \2192"}
+#noresult{display:none;color:var(--mut);text-align:center;padding:40px 0}
+
+footer{margin-top:50px;padding-top:22px;border-top:3px double var(--ink);
+  color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+
+@media (max-width:760px){
+  .masthead h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  .search{min-width:130px;flex:1}
+  .filters{margin-left:0;width:100%}
+  .t5 .rank{font-size:28px;min-width:38px}
+}
+@media print{
+  .toolbar,.filters,.readmore{display:none}
+  .card{break-inside:avoid;box-shadow:none}.top5{box-shadow:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">AX Strategy · Daily Intelligence</div>
+  <h1>The AI · AX Briefing</h1>
+  <div class="date"><b>2026년 12월 25일 금요일</b> · 총 30건 · 중요도순</div>
+</header>
+
+
+    <div class="toolbar">
+      <div class="tools">
+        <input type="date" value="2026-12-25" min="2026-07-01" max="2026-12-25" onchange="goDate(this.value)">
+        <a href="2026-12-24.html">◀ 이전</a><a class="disabled">다음 ▶</a>
+        <a class="latest" href="../index.html">최신</a>
+      </div>
+      <div class="tools">
+        <input type="text" class="search" id="q" placeholder="🔍 키워드 검색..." oninput="applyFilters()">
+      </div>
+    </div>
+    <script>
+      const DATES = ["2026-12-25", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26", "2026-09-25", "2026-09-24", "2026-09-23", "2026-09-22", "2026-09-21", "2026-09-20", "2026-09-19", "2026-09-18", "2026-09-17", "2026-09-16", "2026-09-15", "2026-09-14", "2026-09-13", "2026-09-12", "2026-09-11", "2026-09-10", "2026-09-09", "2026-09-08", "2026-09-07", "2026-09-06", "2026-09-05", "2026-09-04", "2026-09-03", "2026-09-02", "2026-09-01", "2026-08-31", "2026-08-30", "2026-08-29", "2026-08-28", "2026-08-27", "2026-08-26", "2026-08-25", "2026-08-24", "2026-08-23", "2026-08-22", "2026-08-21", "2026-08-20", "2026-08-19", "2026-08-18", "2026-08-17", "2026-08-16", "2026-08-15", "2026-08-14", "2026-08-13", "2026-08-12", "2026-08-11", "2026-08-10", "2026-08-09", "2026-08-08", "2026-08-07", "2026-08-06", "2026-08-05", "2026-08-04", "2026-08-03", "2026-08-02", "2026-08-01", "2026-07-31", "2026-07-30", "2026-07-29", "2026-07-28", "2026-07-27", "2026-07-26", "2026-07-25", "2026-07-24", "2026-07-23", "2026-07-22", "2026-07-21", "2026-07-20", "2026-07-19", "2026-07-18", "2026-07-17", "2026-07-16", "2026-07-15", "2026-07-14", "2026-07-13", "2026-07-12", "2026-07-11", "2026-07-10", "2026-07-09", "2026-07-08", "2026-07-07", "2026-07-06", "2026-07-05", "2026-07-04", "2026-07-03", "2026-07-02", "2026-07-01"];
+      const BASE = "";
+      function goDate(d){
+        if(!d) return;
+        if(DATES.includes(d)){ location.href = BASE + d + ".html"; }
+        else { alert("해당 날짜의 브리핑이 없습니다."); }
+      }
+    </script>
+
+<section class="overview">
+  <h2>오늘의 총평</h2>
+  <p>금일 금융 및 보험 업계는 AI 에이전트 도입과 전사적 AX(AI Transformation) 조직 개편이 화두로 떠올랐습니다. 특히 한화생명은 임직원 주도의 AI 에이전트 3,400여 개 제작으로 업무 혁신을 가속화하고 있으며, KB금융과 KB손해보험 등 주요 금융사도 AX 중심의 조직개편을 단행했습니다. 동시에 AI 에이전트의 통제 및 감독 공백 우려도 함께 제기되어 전략적 거버넌스 수립의 중요성이 강조되고 있습니다.</p>
+</section>
+
+<div id="top5wrap">
+  <div class="section-label"><span class="accent">TOP 5</span> · MUST READ</div>
+  <div class="top5">
+        <div class="t5">
+          <div class="rank">01</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">에너지경제신문</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NM09SNzZ2Q2hXOUxPQmF6UVY3ZGRMdVFobkZKUDFBRGt1OURQVVYxVjNMMlRzcW85MDdmQng4ZFdzS01XLXp2NlYxRm94ZGFJcHJEeDdsanJNNUU?oc=5" target="_blank" rel="noopener">[보험사 풍향계] 한화생명 임직원 60%, AI 에이전트 제작 外</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 전사 임직원이 직접 참여하는 시민 개발자(Citizen Developer) 형태의 AI 에이전트 확산 전략은 당사의 AX 내재화에 훌륭한 벤치마크 사례입니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">02</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">한국보험신문</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9DbXJ3ZnR2UUh4a092ZHJKaWIyOS1ldkZiaDIzMmZ6aXBJcDJaX1Q5emYydXUxeHlaczZEQWRFcThBTF9rLUhVeUFFWHRTZTlPbUo4eGhncUJtU2FrVl9WUXBadTVCbjQtOXFR0gFvQVVfeXFMTzNuSVJUbU5wQ3RmbGJSXzVpRDBOSFhVWTdicmZ1SWJ2cDloYUE5ektud0w4azFVNm94REJfNXNhMlNwYjByQ09QOW1aUmRaV00wV0N3Q3ZrQTNrNzJNZzhzaHdRWlFQOFVGYk5KVEFZ?oc=5" target="_blank" rel="noopener">한화생명, 임직원이 만든 AI 에이전트 3415개… 업무혁신 가속</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 중앙 집중식 개발을 넘어 현업 부서가 직접 AI 도구를 활용하게 만드는 현업 주도형 AX 생태계 조성 방안을 검토해야 합니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">03</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">지디넷코리아</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE4tTDMwOTY4ZXMtcVloLVZEQUg5Qk90ZjJrQWRMRXNwcWNlZlVCdHlHdnBGQUd2OUs1RzJNbEg2V3pmazVqb0ZQSnJkWXI3dmNtOVZfdHdB?oc=5" target="_blank" rel="noopener">AI 에이전트 수십만 개 업무 투입…인공지능 &#x27;통제 불능&#x27; 우려</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · AI 에이전트의 양적 팽창에 발맞추어 시스템 모니터링, 가이드라인, 킬러 스위치 등 강력한 통제 체계 구축이 필수적입니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">04</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+              <span class="src">헬로티</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBrdG9zMzNMcEl1bVJhbHlfanh5ZDYzVUlELUdLLWY0bnFOa09sZEtyMmdxTEY3Rmh0NWhiRjVCTjdCRmdzeDh4MzRqbHYwOVREVWdIeG5lb0VzTGtQSGtn?oc=5" target="_blank" rel="noopener">[헬로AX] AI 에이전트에 일 어디까지 맡길 것인가…기업 AX의 새로운 과제</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 향후 사내 업무 프로세스 자동화를 위한 AI 에이전트 도입 시, 명확한 권한 범위와 업무 위임 가이드라인을 선제적으로 설계해야 합니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">05</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+              <span class="src">매일경제</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE8zMHZITmdQMzRYQzFKTUNtelhpOU84Xy1FdHVTa01Eb3I2SkswU0ZsZHNDMmRpTnVXSHVLRFRKNllSSmwzTGlibUJRc3FaMVRleXdQLQ?oc=5" target="_blank" rel="noopener">AI 에이전트, 인간의 통제가 필요한 문명의 선물 [지평 테크레이더]</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · AI 에이전트 도입 시 생산성 향상뿐만 아니라 리스크 관리를 위한 기술적·제도적 통제 장치 마련이 필수적임을 보여줍니다.</div>
+          </div>
+        </div></div>
+</div>
+
+<div class="section-label gridhead">
+  전체 브리핑
+  <div class="filters"><button class="filter-btn active" data-cat="all">전체 30</button><button class="filter-btn" data-cat="AI Agent">AI Agent 15</button><button class="filter-btn" data-cat="AX">AX 9</button><button class="filter-btn" data-cat="보험 AI">보험 AI 4</button><button class="filter-btn" data-cat="AI">AI 2</button></div>
+</div>
+<div class="grid">
+
+    <article class="card is-top5" data-category="AI Agent" data-text="[보험사 풍향계] 한화생명 임직원 60%, ai 에이전트 제작 外 한화생명 임직원의 60%가 직접 ai 에이전트를 제작하는 등 현업 중심의 디지털 혁신이 이루어지고 있다. 전사 임직원이 직접 참여하는 시민 개발자(citizen developer) 형태의 ai 에이전트 확산 전략은 당사의 ax 내재화에 훌륭한 벤치마크 사례입니다. ai agent 에너지경제신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>[보험사 풍향계] 한화생명 임직원 60%, AI 에이전트 제작 外</h3>
+      <p class="summary">한화생명 임직원의 60%가 직접 AI 에이전트를 제작하는 등 현업 중심의 디지털 혁신이 이루어지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 전사 임직원이 직접 참여하는 시민 개발자(Citizen Developer) 형태의 AI 에이전트 확산 전략은 당사의 AX 내재화에 훌륭한 벤치마크 사례입니다.</div>
+      <div class="meta">
+        <span class="src">에너지경제신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NM09SNzZ2Q2hXOUxPQmF6UVY3ZGRMdVFobkZKUDFBRGt1OURQVVYxVjNMMlRzcW85MDdmQng4ZFdzS01XLXp2NlYxRm94ZGFJcHJEeDdsanJNNUU?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="한화생명, 임직원이 만든 ai 에이전트 3415개… 업무혁신 가속 한화생명이 임직원이 직접 만든 3,415개의 ai 에이전트를 활용하여 업무 혁신을 가속화하고 있다. 중앙 집중식 개발을 넘어 현업 부서가 직접 ai 도구를 활용하게 만드는 현업 주도형 ax 생태계 조성 방안을 검토해야 합니다. ai agent 한국보험신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>한화생명, 임직원이 만든 AI 에이전트 3415개… 업무혁신 가속</h3>
+      <p class="summary">한화생명이 임직원이 직접 만든 3,415개의 AI 에이전트를 활용하여 업무 혁신을 가속화하고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 중앙 집중식 개발을 넘어 현업 부서가 직접 AI 도구를 활용하게 만드는 현업 주도형 AX 생태계 조성 방안을 검토해야 합니다.</div>
+      <div class="meta">
+        <span class="src">한국보험신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9DbXJ3ZnR2UUh4a092ZHJKaWIyOS1ldkZiaDIzMmZ6aXBJcDJaX1Q5emYydXUxeHlaczZEQWRFcThBTF9rLUhVeUFFWHRTZTlPbUo4eGhncUJtU2FrVl9WUXBadTVCbjQtOXFR0gFvQVVfeXFMTzNuSVJUbU5wQ3RmbGJSXzVpRDBOSFhVWTdicmZ1SWJ2cDloYUE5ektud0w4azFVNm94REJfNXNhMlNwYjByQ09QOW1aUmRaV00wV0N3Q3ZrQTNrNzJNZzhzaHdRWlFQOFVGYk5KVEFZ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="ai 에이전트 수십만 개 업무 투입…인공지능 &#x27;통제 불능&#x27; 우려 수십만 개의 ai 에이전트가 업무에 투입되면서 인공지능의 통제 불능 상태에 대한 우려가 확산되고 있다. ai 에이전트의 양적 팽창에 발맞추어 시스템 모니터링, 가이드라인, 킬러 스위치 등 강력한 통제 체계 구축이 필수적입니다. ai agent 지디넷코리아">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>AI 에이전트 수십만 개 업무 투입…인공지능 &#x27;통제 불능&#x27; 우려</h3>
+      <p class="summary">수십만 개의 AI 에이전트가 업무에 투입되면서 인공지능의 통제 불능 상태에 대한 우려가 확산되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · AI 에이전트의 양적 팽창에 발맞추어 시스템 모니터링, 가이드라인, 킬러 스위치 등 강력한 통제 체계 구축이 필수적입니다.</div>
+      <div class="meta">
+        <span class="src">지디넷코리아 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE4tTDMwOTY4ZXMtcVloLVZEQUg5Qk90ZjJrQWRMRXNwcWNlZlVCdHlHdnBGQUd2OUs1RzJNbEg2V3pmazVqb0ZQSnJkWXI3dmNtOVZfdHdB?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="[헬로ax] ai 에이전트에 일 어디까지 맡길 것인가…기업 ax의 새로운 과제 기업 ax의 새로운 과제로 ai 에이전트에 업무를 어디까지 위임할 것인가에 대한 논의가 본격화되고 있다. 향후 사내 업무 프로세스 자동화를 위한 ai 에이전트 도입 시, 명확한 권한 범위와 업무 위임 가이드라인을 선제적으로 설계해야 합니다. ai agent 헬로티">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>[헬로AX] AI 에이전트에 일 어디까지 맡길 것인가…기업 AX의 새로운 과제</h3>
+      <p class="summary">기업 AX의 새로운 과제로 AI 에이전트에 업무를 어디까지 위임할 것인가에 대한 논의가 본격화되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 향후 사내 업무 프로세스 자동화를 위한 AI 에이전트 도입 시, 명확한 권한 범위와 업무 위임 가이드라인을 선제적으로 설계해야 합니다.</div>
+      <div class="meta">
+        <span class="src">헬로티 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBrdG9zMzNMcEl1bVJhbHlfanh5ZDYzVUlELUdLLWY0bnFOa09sZEtyMmdxTEY3Rmh0NWhiRjVCTjdCRmdzeDh4MzRqbHYwOVREVWdIeG5lb0VzTGtQSGtn?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="AI Agent" data-text="ai 에이전트, 인간의 통제가 필요한 문명의 선물 [지평 테크레이더] ai 에이전트의 활용이 급증함에 따라 인간의 철저한 통제와 거버넌스의 필요성이 강조되고 있다. ai 에이전트 도입 시 생산성 향상뿐만 아니라 리스크 관리를 위한 기술적·제도적 통제 장치 마련이 필수적임을 보여줍니다. ai agent 매일경제">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>AI 에이전트, 인간의 통제가 필요한 문명의 선물 [지평 테크레이더]</h3>
+      <p class="summary">AI 에이전트의 활용이 급증함에 따라 인간의 철저한 통제와 거버넌스의 필요성이 강조되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · AI 에이전트 도입 시 생산성 향상뿐만 아니라 리스크 관리를 위한 기술적·제도적 통제 장치 마련이 필수적임을 보여줍니다.</div>
+      <div class="meta">
+        <span class="src">매일경제 · 2026-12-25</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE8zMHZITmdQMzRYQzFKTUNtelhpOU84Xy1FdHVTa01Eb3I2SkswU0ZsZHNDMmRpTnVXSHVLRFRKNllSSmwzTGlibUJRc3FaMVRleXdQLQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="한화생명, ai 에이전트 3415개 개발…업무시간 단축·보험업무 생산성 혁신 한화생명의 ai 에이전트 대량 도입이 업무 시간 단축 및 보험 업무 생산성 혁신으로 이어지고 있다. 보험 업무 전반에서 ai 에이전트가 가져오는 구체적인 시간 단축과 생산성 지표를 분석하여 당사의 kpi 수립에 활용해야 합니다. ai agent 폴리뉴스 polinews">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>한화생명, AI 에이전트 3415개 개발…업무시간 단축·보험업무 생산성 혁신</h3>
+      <p class="summary">한화생명의 AI 에이전트 대량 도입이 업무 시간 단축 및 보험 업무 생산성 혁신으로 이어지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험 업무 전반에서 AI 에이전트가 가져오는 구체적인 시간 단축과 생산성 지표를 분석하여 당사의 KPI 수립에 활용해야 합니다.</div>
+      <div class="meta">
+        <span class="src">폴리뉴스 Polinews · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9HZnNrUnlYOFhVV1QzTjNaU05remdlMGtoYVJrRFMxWHpzcGs2ZXZ1ejMyemx2YnFtWV9qcHh6NEdHQm5nUS1uODhMQ1EzRXhodHlkQXJwWGV4RHFBUHlPNmNtYVRrZW5sZ19rQ3ZB?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb금융, 조직개편 실시…포용금융·정보보호·ai 전환에 방점 kb금융이 조직개편을 단행하며 포용금융, 정보보호와 함께 ai 전환(ax)에 강한 방점을 찍었다. 경쟁 금융그룹의 ax 전담 조직 강화 기조에 발맞추어, 당사도 그룹 차원의 일관된 ai 전략 추진 체계를 점검해야 합니다. ax 전자신문">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB금융, 조직개편 실시…포용금융·정보보호·AI 전환에 방점</h3>
+      <p class="summary">KB금융이 조직개편을 단행하며 포용금융, 정보보호와 함께 AI 전환(AX)에 강한 방점을 찍었다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 경쟁 금융그룹의 AX 전담 조직 강화 기조에 발맞추어, 당사도 그룹 차원의 일관된 AI 전략 추진 체계를 점검해야 합니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE1xSUJyUDhzTUxyNUkzdlVwREd5WXFhYjR5MnY4UTEtUC1BVVpleXl0Y3lfc2tyNXJkQ0g5Q0FLRUF0a2c2c1VDMUM3OGU2dw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="[금융 이모저모] 한화생명, 임직원 제작 ai 에이전트 3415개 확보 한화생명이 임직원 제작 ai 에이전트 3,415개를 확보하며 보험업계 ai 활용의 선두주자로 부각되고 있다. 보험 경쟁사들의 구체적인 ai 도입 규모와 성과를 파악하고, 당사의 경쟁 우위 확보를 위한 대응 전략을 마련해야 합니다. ai agent 굿모닝경제">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>[금융 이모저모] 한화생명, 임직원 제작 AI 에이전트 3415개 확보</h3>
+      <p class="summary">한화생명이 임직원 제작 AI 에이전트 3,415개를 확보하며 보험업계 AI 활용의 선두주자로 부각되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험 경쟁사들의 구체적인 AI 도입 규모와 성과를 파악하고, 당사의 경쟁 우위 확보를 위한 대응 전략을 마련해야 합니다.</div>
+      <div class="meta">
+        <span class="src">굿모닝경제 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBwT1ZrejU3Wm4wcWw2UGhSME02NThBczlRYmNhU1ExTzI4dFlGYV85cHRsYVdKbHNDY0J0RXJVZ0xGRFZRTWpJTXJMLUtSY2xVSDdIT2dMUzJmVks0VFFacWtMY2dCdTZyYTltZA?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb손보, ax 중심 조직 대수술…경영전략부문 신설·플랫폼 경쟁력 강화 kb손해보험이 ax 중심의 조직 대수술을 단행하여 경영전략부문을 신설하고 플랫폼 경쟁력을 강화한다. 손해보험 업계에서 ax를 최우선 과제로 삼고 조직 개편을 단행하고 있으므로, 당사 조직 체계의 효율성을 비교 분석할 필요가 있습니다. ax 보험저널">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB손보, AX 중심 조직 대수술…경영전략부문 신설·플랫폼 경쟁력 강화</h3>
+      <p class="summary">KB손해보험이 AX 중심의 조직 대수술을 단행하여 경영전략부문을 신설하고 플랫폼 경쟁력을 강화한다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 손해보험 업계에서 AX를 최우선 과제로 삼고 조직 개편을 단행하고 있으므로, 당사 조직 체계의 효율성을 비교 분석할 필요가 있습니다.</div>
+      <div class="meta">
+        <span class="src">보험저널 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFA3ZllLSW5fVVNNeEJJaU91WnJ2SHJrY0J3RjdUWWJ6LVp6eVEzbDFlaWdWcFhXV2tsNlNyS3o2REZuYWZwOUVWM1Y1a051blhiajV6OEozSnVoUWV1c05kRUtNWU43djY4SGR4Tkdoaw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="한화생명, ai 에이전트 3415개 개발…보험업무 효율화 속도 한화생명의 3,415개 ai 에이전트 개발이 보험업무 효율화 속도를 급격히 높이고 있다. 단순 업무 보조를 넘어 보험 핵심 업무 프로세스에 ai 에이전트를 침투시키는 실행력 관점의 인사이트를 얻을 수 있습니다. ai agent 뉴스웍스">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>한화생명, AI 에이전트 3415개 개발…보험업무 효율화 속도</h3>
+      <p class="summary">한화생명의 3,415개 AI 에이전트 개발이 보험업무 효율화 속도를 급격히 높이고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 단순 업무 보조를 넘어 보험 핵심 업무 프로세스에 AI 에이전트를 침투시키는 실행력 관점의 인사이트를 얻을 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">뉴스웍스 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE53QmFTUTlSeFY4LVdxYnpqSTVMdkhLNXNWeFBsQ1RPblJIcGZadXN3alVoV2RmbXJYUlJzV1BNclVTaTlkcG8yRl9oTFBSSDZTYTJEZXJkWElrTUptLWVRbncyUTRhUmRXQjR5TnV1Z9IBc0FVX3lxTFBrT2hRdTBmZzBlZHVUc3NoMzViTkFCYUZQcTJSRmdFaktBWUM5SzVIanV2RERxSW5XdTNoNm1uVExBZzQ4b3NKUFJNblN3bTNJSU9ub2NhMmNfckdwVTNZXzZRLW1Zb0hHUVZFVXNLTlJhNVU?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="보험 AI" data-text="한화생명, 임직원 ai 에이전트 3415개 제작…보험 업무 전반으로 활용 확대 한화생명이 임직원이 직접 제작한 ai 에이전트를 보험 업무 전반으로 활용 범위를 확대하고 있다. 보험 상품 개발, 언더라이팅, 보상 등 전 밸류체인에서 ai 에이전트가 활용될 수 있는 실증 사례로 참고해야 합니다. 보험 ai https://www.ppss.kr/">
+      <div class="top">
+        <span class="tag">보험 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>한화생명, 임직원 AI 에이전트 3415개 제작…보험 업무 전반으로 활용 확대</h3>
+      <p class="summary">한화생명이 임직원이 직접 제작한 AI 에이전트를 보험 업무 전반으로 활용 범위를 확대하고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험 상품 개발, 언더라이팅, 보상 등 전 밸류체인에서 AI 에이전트가 활용될 수 있는 실증 사례로 참고해야 합니다.</div>
+      <div class="meta">
+        <span class="src">https://www.ppss.kr/ · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5YQ1hBeTRqOTZIWXdNamJGNzFMc2poaUlLZGxvVGxrNmhQek1rbTBVN0VVeU5ianBuR0lDcjJMejNNUUgzTHJLUnJHN1J5QUc2UGtOS241a2JIYlE4Nl9WQUxLcGU?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="ai 에이전트 투자 확산…해킹·무단매매 위험에 감독 공백 우려 ai 에이전트 기반 투자가 확산되면서 해킹, 무단 매매 등 보안 위험과 감독 공백 우려가 커지고 있다. 자동화된 ai 에이전트를 도입할 때는 보안 취약점과 리스크 통제 방안을 사전에 강구해야 법적·규제적 이슈를 회피할 수 있습니다. ai agent 더팩트">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>AI 에이전트 투자 확산…해킹·무단매매 위험에 감독 공백 우려</h3>
+      <p class="summary">AI 에이전트 기반 투자가 확산되면서 해킹, 무단 매매 등 보안 위험과 감독 공백 우려가 커지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 자동화된 AI 에이전트를 도입할 때는 보안 취약점과 리스크 통제 방안을 사전에 강구해야 법적·규제적 이슈를 회피할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">더팩트 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mWEE1VVlpWFZpLVVqRWdyRk5wZEpUbkw3Q1FYTWtlNmo4bEFRdGZZTTBiQ0xhcllhcHU2cm5ZV1ZaLThmbnZFQnVLVHNGUkVoUThtbzBYZmx1d9IBVEFVX3lxTFBQV0VvdkRIYzVTN19vRVc4VE55c2xTQTd0em0yT2FOSDdZRTRyd19fNkVKXzVzMHRZb2tpNUxtYXZKNndQQnJ4aENNaUJRSW5PV0pKYQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="보험 AI" data-text="kb손해보험, 경영전략부문 신설…박영미 전무, ai 전환 이끈다 kb손해보험이 경영전략부문을 신설하고 박영미 전무를 배치하여 전사 ai 전환을 총괄하도록 했다. 경쟁사의 c레벨/임원급 ai 전담 조직 신설 움직임은 당사의 조직 개편 및 ai 거버넌스 체계 강화에 시사점을 줍니다. 보험 ai 포춘코리아">
+      <div class="top">
+        <span class="tag">보험 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB손해보험, 경영전략부문 신설…박영미 전무, AI 전환 이끈다</h3>
+      <p class="summary">KB손해보험이 경영전략부문을 신설하고 박영미 전무를 배치하여 전사 AI 전환을 총괄하도록 했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 경쟁사의 C레벨/임원급 AI 전담 조직 신설 움직임은 당사의 조직 개편 및 AI 거버넌스 체계 강화에 시사점을 줍니다.</div>
+      <div class="meta">
+        <span class="src">포춘코리아 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMickFVX3lxTE9XVG1KVUJ0OU05d29ZTk05UERZUEZzZmZwallBYzlqQW0tYTRxY1BWaEVUcHZubW1RMmM3cGg4NDhQclBBTU5NdG52T2o2WkItRkRMN3R0N0luSzRGeEpzSDd0NGd3anFBXzh3UEVqdVRwQdIBdkFVX3lxTE0zVDl0bzZJV3FmS0hGY1lUdTBEaU9pVXpZTVRlNElXNmFXRXowVXNjMG9SUnExSTlMM1BVeE4tZFRtZmtBaHZNWkZQSEVDbll5RE1SekJsUW1qSDItdkd6aElzY2lnbFQ0NGpLZVRjTXNjZkRZbmc?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb손해보험, 경영전략부문 신설…ai 전환·미래 성장 강화 kb손해보험이 경영전략부문을 신설하여 ai 전환과 미래 성장을 강력하게 추진한다. 보험사의 미래 생존을 위해 ai 전환이 경영 전략의 최우선 순위에 두고 실행되고 있음을 보여줍니다. ax 코리아리포트">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB손해보험, 경영전략부문 신설…AI 전환·미래 성장 강화</h3>
+      <p class="summary">KB손해보험이 경영전략부문을 신설하여 AI 전환과 미래 성장을 강력하게 추진한다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험사의 미래 생존을 위해 AI 전환이 경영 전략의 최우선 순위에 두고 실행되고 있음을 보여줍니다.</div>
+      <div class="meta">
+        <span class="src">코리아리포트 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE42dWpoQzlfZjRENkVBZUJFRmd4dGZiVFEwVnhpVEpvbUIybWpiYkV4dXJ3SjcwbmFpY09YMFFwOUJTU2pvMWNpVGJ6bDRTSEx6TzlwdmFyVG53X1BDMEFCWUEtblVYQ2tJNC13VW5RMVI?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb손해보험, 2027년 조직개편·임원 인사…‘경영전략부문’ 신설해 ax 총괄 kb손해보험이 2027년 조직개편을 통해 &#x27;경영전략부문&#x27;을 신설하고 ax를 총괄하도록 했다. 중장기 미래 전략 관점에서 ax를 어떻게 조직에 안착시킬 것인가에 대한 전략적 방향성을 제시합니다. ax 더글로벌기빙뉴스">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB손해보험, 2027년 조직개편·임원 인사…‘경영전략부문’ 신설해 AX 총괄</h3>
+      <p class="summary">KB손해보험이 2027년 조직개편을 통해 &#x27;경영전략부문&#x27;을 신설하고 AX를 총괄하도록 했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 중장기 미래 전략 관점에서 AX를 어떻게 조직에 안착시킬 것인가에 대한 전략적 방향성을 제시합니다.</div>
+      <div class="meta">
+        <span class="src">더글로벌기빙뉴스 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE0ydERqY3N5dV9zaDlNWFY3WFk5QUotdXVpcGlocVdrN0J4WEo3YzNfTHkwaExSTDNDeG5mbzg4TGt3cTFiU1dGNjBkcEhiVEZfZlRMeg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="보험 AI" data-text="kb손해보험, ai 전환 중심 조직개편…경영전략부문 신설·사이버보안 강화 kb손해보험이 ai 전환 중심 조직개편과 함께 경영전략부문 신설 및 사이버보안 강화를 추진한다. ai 전환 가속화와 동시에 사이버 보안 및 정보보호 역량 강화를 병행해야 하는 당위성을 보여줍니다. 보험 ai 소비자가 만드는 신문">
+      <div class="top">
+        <span class="tag">보험 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB손해보험, AI 전환 중심 조직개편…경영전략부문 신설·사이버보안 강화</h3>
+      <p class="summary">KB손해보험이 AI 전환 중심 조직개편과 함께 경영전략부문 신설 및 사이버보안 강화를 추진한다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · AI 전환 가속화와 동시에 사이버 보안 및 정보보호 역량 강화를 병행해야 하는 당위성을 보여줍니다.</div>
+      <div class="meta">
+        <span class="src">소비자가 만드는 신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5hVjNIcDlvYlpIZlpVWTl6OVpYUFdKb3lPeWRqNGppcVNtcVVFZ3NOWnJGb1NSTDdKbGRaSno4ZDUxOXB2VEk4Nmp1NXhPMmFDTFV0cklxVnhaX2g5dGVQX1hwSUNBRmt1UFJvR2xMeEZFbjg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb손해보험, 경영전략부문 신설…ax·미래 성장전략 총괄 kb손해보험이 경영전략부문을 신설하여 ax와 미래 성장전략을 총괄 지휘하도록 했다. ai 도입이 개별 부서 단위를 넘어 전사 경영 전략 차원에서 총괄 관리되어야 함을 시사합니다. ax 더트래커">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>KB손해보험, 경영전략부문 신설…AX·미래 성장전략 총괄</h3>
+      <p class="summary">KB손해보험이 경영전략부문을 신설하여 AX와 미래 성장전략을 총괄 지휘하도록 했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · AI 도입이 개별 부서 단위를 넘어 전사 경영 전략 차원에서 총괄 관리되어야 함을 시사합니다.</div>
+      <div class="meta">
+        <span class="src">더트래커 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE5RQmc4YW84QVJ2SEZEemR4NXhMMlVSRVFkWnRwUFRVOC1FNV9ZWHNqZkNaTGxVZjdKTzhrRGZCbG80eEx2M3hQV05HcWI3S2NYRjVRVUpsZlk?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="“공공데이터, 이제 ai 에이전트 위한 개방체계로 전환돼야&quot;…nia, 내년 1분기 가이드라인 개정안 발표 nia가 공공데이터를 ai 에이전트를 위한 개방 체계로 전환하기 위한 가이드라인 개정안을 내년 1분기에 발표할 예정이다. 정부의 ai 에이전트 표준 및 데이터 개방 정책 변화에 선제적으로 대응하여 공공 데이터 연계 기반 서비스를 준비해야 합니다. ai agent ai타임스">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>“공공데이터, 이제 AI 에이전트 위한 개방체계로 전환돼야&quot;…NIA, 내년 1분기 가이드라인 개정안 발표</h3>
+      <p class="summary">NIA가 공공데이터를 AI 에이전트를 위한 개방 체계로 전환하기 위한 가이드라인 개정안을 내년 1분기에 발표할 예정이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 정부의 AI 에이전트 표준 및 데이터 개방 정책 변화에 선제적으로 대응하여 공공 데이터 연계 기반 서비스를 준비해야 합니다.</div>
+      <div class="meta">
+        <span class="src">AI타임스 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5ZLTktRkpMbUhsOWhyd3hYcXlkaC1aNnJBaGlvcFRTbVZtTzdwdjF6ZDI0OU5sT2JSREUxYklUcmFJOE5LbW1pMmp4dy13dE84TW1oMXo4WVZ2ZjhJOXhnRHo1Y1ZtUHpvVHc?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="강태영 농협은행장 1년 연임…기업금융·ax 전환 성과 강태영 농협은행장이 기업금융 활성화와 ax 전환 성과를 인정받아 1년 연임에 성공했다. 최고경영자의 ax 성과가 연임의 주요 요인이 된 만큼, 우리 조직 역시 가시적인 ax 성과 창출과 경영진 보고 체계 정비에 집중해야 함을 시사합니다. ax 한국경제">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>강태영 농협은행장 1년 연임…기업금융·AX 전환 성과</h3>
+      <p class="summary">강태영 농협은행장이 기업금융 활성화와 AX 전환 성과를 인정받아 1년 연임에 성공했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 최고경영자의 AX 성과가 연임의 주요 요인이 된 만큼, 우리 조직 역시 가시적인 AX 성과 창출과 경영진 보고 체계 정비에 집중해야 함을 시사합니다.</div>
+      <div class="meta">
+        <span class="src">한국경제 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SWUZ1b25qdUxyVl9CR054cFVWby1YYkpDUnFTZE9pcml1VFdpTmFsdUdqNE9BSl9nR1cxSXZpcFBPcDJ6LWNubzBXOTJaRGhtMC1hTnFvNmtvdw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="ai 에이전트 주식투자는 내 계좌 불릴까, 증권사 지갑 불릴까 ai 에이전트를 활용한 주식 투자 서비스가 확산되면서 고객 수익성 창출과 증권사 수익 모델 간의 관계에 대한 분석이 제기되고 있다. 금융·보험 분야에서 고객 접점의 ai 에이전트 서비스 기획 시, 고객 편익과 비즈니스 모델 간의 균형을 맞춘 전략적 접근이 필요합니다. ai agent 경향신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>AI 에이전트 주식투자는 내 계좌 불릴까, 증권사 지갑 불릴까</h3>
+      <p class="summary">AI 에이전트를 활용한 주식 투자 서비스가 확산되면서 고객 수익성 창출과 증권사 수익 모델 간의 관계에 대한 분석이 제기되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 금융·보험 분야에서 고객 접점의 AI 에이전트 서비스 기획 시, 고객 편익과 비즈니스 모델 간의 균형을 맞춘 전략적 접근이 필요합니다.</div>
+      <div class="meta">
+        <span class="src">경향신문 · 2026-12-25</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMb3NEbjNkZHJXc0dqWkNrV0hsLTRBSHlsUVE5YVlMVVpvQzN5V1hLSHpzUHZtRVpDeUxxdDdOSzJIN1VXc0R6dkVqUEtPUTM0bUhESEdvTkJQQdIBX0FVX3lxTE1kMk9NMFBaNl9tbkRIMHJaTjlwTnM0R2FKeVdmQUQ3UGtaYkFvWVNrQmNlbEREOWtlVTZ4U3cyOXRvamZNUXRiUXdwdWNxOXlwb2lxV01NLV9rNW0zSWgw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="kt, ai 에이전트 스타트업 피클과 맞손… ax 사업 협력 kt가 ai 에이전트 스타트업 피클과 손을 잡고 본격적인 ax 사업 협력에 나선다. 사내 역량만으로는 한계가 있는 ai 에이전트 영역에서 유망 스타트업과의 오픈이노베이션 및 파트너십 전략을 적극 검토해야 합니다. ai agent 주간동아">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>KT, AI 에이전트 스타트업 피클과 맞손… AX 사업 협력</h3>
+      <p class="summary">KT가 AI 에이전트 스타트업 피클과 손을 잡고 본격적인 AX 사업 협력에 나선다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 사내 역량만으로는 한계가 있는 AI 에이전트 영역에서 유망 스타트업과의 오픈이노베이션 및 파트너십 전략을 적극 검토해야 합니다.</div>
+      <div class="meta">
+        <span class="src">주간동아 · 2026-12-23</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9FVTZzTWh3enVTa1RRWGZQQTB1emppeWJBbnJaTDh2Uzlzbm5sMkdjRUZwSGpDcnFpYnVuTkpLcWRTd3ZpOFlxa0ZnVG1jTWZMc29VcWpCNXF2N0NFeHdLQmwzTVc3dTNM?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="앤트로픽 주가 157달러 사상 최고 마감…ai 에이전트 감독 논란은 부담 앤트로픽의 주가가 사상 최고치를 기록한 가운데, ai 에이전트의 감독 및 통제 논란이 시장의 주요 화두로 대두되었다. 글로벌 ai 트렌드와 규제·감독 동향을 모니터링하여 당사 ai 에이전트 도입 시 발생할 수 있는 리스크를 사전에 예방해야 합니다. ai agent 디지털데일리">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>앤트로픽 주가 157달러 사상 최고 마감…AI 에이전트 감독 논란은 부담</h3>
+      <p class="summary">앤트로픽의 주가가 사상 최고치를 기록한 가운데, AI 에이전트의 감독 및 통제 논란이 시장의 주요 화두로 대두되었다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 글로벌 AI 트렌드와 규제·감독 동향을 모니터링하여 당사 AI 에이전트 도입 시 발생할 수 있는 리스크를 사전에 예방해야 합니다.</div>
+      <div class="meta">
+        <span class="src">디지털데일리 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9FdmdCdUlEblBGYjNNQ0dvMDYyVFllamVkTUpBTFVKVEdGR0xkd3F5cUhfejExdmwyeGh4dVNpNnNNeFNrN1JHTTVOcldYWFdsZ0p3bXhoajFMWkg3Q2ZpM01FUXU?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="강태영 농협은행장, 차기 행장 최종후보···기업금융 활성화·ai 전환 성과 농협은행장 후보로 선정된 강태영 행장이 기업금융 활성화와 함께 ai 전환 성과를 높이 평가받았다. 금융권에서 ai 전환 성과가 리더십 평가의 핵심 지표로 자리 잡고 있음을 재확인할 수 있습니다. ax 여성경제신문">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>강태영 농협은행장, 차기 행장 최종후보···기업금융 활성화·AI 전환 성과</h3>
+      <p class="summary">농협은행장 후보로 선정된 강태영 행장이 기업금융 활성화와 함께 AI 전환 성과를 높이 평가받았다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 금융권에서 AI 전환 성과가 리더십 평가의 핵심 지표로 자리 잡고 있음을 재확인할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">여성경제신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE03RlMyVndZMVJQYnhNVzV6YWZ4N3lsZnhGUzIyMnhlc21kOXp5WHd0RlNDZHY4MFptZmJmdjNtOUNnQUZHQnBnRXQ0SlRKNE9fejFOVG9kcTdvS1FQQ3ZrUE9SNEFLM2ZQb3pidnFTMGdQWnPSAXdBVV95cUxOallkZFFUMUdxa0xGZzJpaDgwcU91ejJtYXVXd19oQ2pqMzVZODFFeHg5b0hZMHFxQzlfMjl1Y2ZkcTJJSXp0dFY2N3Q1MGlKdFZVUkFJa1FOOTlkcG1XZjF4X3loX2VZWW5aLUh5Y0NlRjZOQS1mMA?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI" data-text="[보험 톡톡] 예보 &#x27;생성형 ai 안내 서비스&#x27; 개시·코리안리 &#x27;발달장애 청소년 정기연주회&#x27; 후원·교보생명 &#x27;사람 살리는 금융&#x27; 캠페인 동참 예금보험공사의 생성형 ai 안내 서비스 개시 등 금융·보험권의 ai 도입 소식이 이어지고 있다. 공공 및 금융 기관의 생성형 ai 도입 트렌드를 파악하여 대고객 서비스 혁신 벤치마킹 자료로 활용할 수 있습니다. ai 뉴스웍스">
+      <div class="top">
+        <span class="tag">AI</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>[보험 톡톡] 예보 &#x27;생성형 AI 안내 서비스&#x27; 개시·코리안리 &#x27;발달장애 청소년 정기연주회&#x27; 후원·교보생명 &#x27;사람 살리는 금융&#x27; 캠페인 동참</h3>
+      <p class="summary">예금보험공사의 생성형 AI 안내 서비스 개시 등 금융·보험권의 AI 도입 소식이 이어지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 공공 및 금융 기관의 생성형 AI 도입 트렌드를 파악하여 대고객 서비스 혁신 벤치마킹 자료로 활용할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">뉴스웍스 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZV25hVVlTRHNvNUZDWndaY0hoNTVadHg3RHhIS3RrbGo4LTB4dlktbHl1MlQydzVnZ05fUGljUW1DTzdqYl9iMENZWlFpZHNVcFlZcGdYOXVhdW9zX3BTcnZueEYwZnllVXNUcTJMWdIBc0FVX3lxTE9meTAzQ0FJTGVWa2JVLVdWQWt0bjZKYjlBaFVVcGNTQWFJSUFMbFNNQWdjbkE3NUFkalNMVVFSV3hyaXMyTFloaFlGbTktWXd4cDY5cjdxZTZlMG00dWZNbWQ3ZnFjMUhqbDRULW9JSk45Zzg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI" data-text="[심층분석] 예금보험공사, 생성형 ai로 금융 공공서비스 전환…&#x27;예솜ai&#x27;가 바꾸는 예금자 보호 정보 접근성 예금보험공사가 생성형 ai 기반의 &#x27;예솜ai&#x27;를 도입하여 예금자 보호 정보 접근성을 대폭 개선했다. 금융 공공부문의 생성형 ai 활용 사례를 통해 정보 취약계층 접근성 개선 등 당사 서비스 고도화 아이디어를 발굴할 수 있습니다. ai 뉴스밸류">
+      <div class="top">
+        <span class="tag">AI</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>[심층분석] 예금보험공사, 생성형 AI로 금융 공공서비스 전환…&#x27;예솜AI&#x27;가 바꾸는 예금자 보호 정보 접근성</h3>
+      <p class="summary">예금보험공사가 생성형 AI 기반의 &#x27;예솜AI&#x27;를 도입하여 예금자 보호 정보 접근성을 대폭 개선했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 금융 공공부문의 생성형 AI 활용 사례를 통해 정보 취약계층 접근성 개선 등 당사 서비스 고도화 아이디어를 발굴할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">뉴스밸류 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBibXZPN01fQVIxVjdjaHpwLTdZR2YyblFhenI3MVlRdFM0S2tvNE16eU5TOWJQMjg1akg5ZklIc2RVSjhwc19jNTE5SDV1SXlHazBCWjMxZ3B1blkxRndXN203b2xvQmQ0aEE?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb손해보험, ax 기반 미래성장전략·경영관리 강화 위한 조직개편 kb손해보험이 ax 기반의 미래성장전략 및 경영관리 강화를 골자로 한 조직개편을 단행했다. 전략 수립과 실행력을 높이기 위해 ax를 경영관리 부서와 통합하는 조직 설계 방식을 참고할 수 있습니다. ax 팝콘뉴스">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>KB손해보험, AX 기반 미래성장전략·경영관리 강화 위한 조직개편</h3>
+      <p class="summary">KB손해보험이 AX 기반의 미래성장전략 및 경영관리 강화를 골자로 한 조직개편을 단행했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 전략 수립과 실행력을 높이기 위해 AX를 경영관리 부서와 통합하는 조직 설계 방식을 참고할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">팝콘뉴스 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1hdjRNb2dCb2R3bW9BZUxtb2d3NEFsVVAyQ3dkei1tRWJTQlNIUlBiSDkwRU8zVGxQMFJ5aHpKS2ExN2Z6enV6RThxSlgyM2RYZ01BN1BHaE05SVl4bjZJMHVEUEs3SV8wcGNJRVlUb9IBckFVX3lxTE82WVhmQUJpT3lrbDBjQkNDczJQVnZQSnZ2OHRHMGo2V1VUZ21pRUQzaXhxSS1CbUd3T19sQ0xEaFRRZGtGRTYtOFU3N2phZlFpSjc2X2lwaWRPVFE3MGpNc2VJQ2dldU1UTjJhcUFNd013Zw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="kb손해보험, ax 중심 조직 재편…미래성장전략 강화 kb손해보험이 ax 중심의 조직 재편을 통해 미래성장전략을 더욱 강화하기로 했다. 보험 업계 전반의 ax 중심 조직 재편 트렌드를 확인하고 당사 조직 경쟁력을 점검해야 합니다. ax 한국보험신문">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>KB손해보험, AX 중심 조직 재편…미래성장전략 강화</h3>
+      <p class="summary">KB손해보험이 AX 중심의 조직 재편을 통해 미래성장전략을 더욱 강화하기로 했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험 업계 전반의 AX 중심 조직 재편 트렌드를 확인하고 당사 조직 경쟁력을 점검해야 합니다.</div>
+      <div class="meta">
+        <span class="src">한국보험신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE42RE9KVUxVZ2RiMlNEalhmbDd3NVFoZS1EVnBVWHhDQktRamtjckM0UzJoaE05OW9NcGg4QVFGeEZqSURjWWJqNHdKeWdVdV85YmE5SWVpeTZNdDBOM0VSdlUyRUtBQ1daVkRz0gFvQVVfeXFMTm4tZUZOYjNGMVFlWjl6dWVhSkxYS0ZudktlVTVpRzlLNElYdWQ0c3dwSHhfMEZNYzZMYTlkOFNNeW95QWFFUEt6NDNWT1VVVUZxT1pfU1ZfTjctZGt4ME9NX1A5ZDktcGhLTVVOVE1F?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="보험 AI" data-text="kb손해보험, 경영전략부문 신설…ai 전환 중심 조직개편 kb손해보험이 ai 전환을 중심으로 한 경영전략부문 신설 등 전사적 조직개편을 실시했다. 보험사의 디지털/ai 조직 개편 흐름을 파악하여 당사의 유연한 조직 운영 전략 수립에 활용합니다. 보험 ai 뉴스핌">
+      <div class="top">
+        <span class="tag">보험 AI</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>KB손해보험, 경영전략부문 신설…AI 전환 중심 조직개편</h3>
+      <p class="summary">KB손해보험이 AI 전환을 중심으로 한 경영전략부문 신설 등 전사적 조직개편을 실시했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험사의 디지털/AI 조직 개편 흐름을 파악하여 당사의 유연한 조직 운영 전략 수립에 활용합니다.</div>
+      <div class="meta">
+        <span class="src">뉴스핌 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5kRU0teFdwbXdkTGgwcnUwNWF3RDVKXzE3b1pMZ0o1NC1lZ01BWWpOaUVkUEhqRkwxZFIyVXBUYlpjV0l3ZTNrUzJfT3FXYlVCc0xCX0tERDNGU0hw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="베리애즈 ‘비앤서’, 국내 geo 업체 최초로 ai 에이전트 표준 ‘포피’ 도입 지원 베리애즈의 비앤서가 국내 geo 업체 최초로 ai 에이전트 표준인 &#x27;포피&#x27; 도입을 지원하기로 했다. ai 에이전트 관련 글로벌 표준 및 기술 표준화 동향을 파악하여 향후 시스템 연계 시 호환성을 고려해야 합니다. ai agent 미디어데일">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★<span class="off">★★★</span></span>
+      </div>
+      <h3>베리애즈 ‘비앤서’, 국내 GEO 업체 최초로 AI 에이전트 표준 ‘포피’ 도입 지원</h3>
+      <p class="summary">베리애즈의 비앤서가 국내 GEO 업체 최초로 AI 에이전트 표준인 &#x27;포피&#x27; 도입을 지원하기로 했다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · AI 에이전트 관련 글로벌 표준 및 기술 표준화 동향을 파악하여 향후 시스템 연계 시 호환성을 고려해야 합니다.</div>
+      <div class="meta">
+        <span class="src">미디어데일 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1WUzZYcjR1d0VBLUpiS2xLdm45Z2ZMRC13dHh3NU54OUQ4U3hOTHZXTGotVWRKYnB1enYwRkdZWFF5VUVtMmd4amwwcFF3TmRyWTlYQWRoSDNaRlRGUlZOM0xtZmpSbVowTFBr?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="hdc랩스, 독자적인 ai 홈 에이전트 모델로 공동주택 ax경쟁력 강화 hdc랩스가 독자적인 ai 홈 에이전트 모델을 통해 공동주택 ax 경쟁력을 강화하고 있다. 이종 산업 간 ai 에이전트 적용 방식을 모니터링하여 홈/라이프스타일과 결합된 보험 상품 연계 가능성을 탐색할 수 있습니다. ai agent 전자신문">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★<span class="off">★★★</span></span>
+      </div>
+      <h3>HDC랩스, 독자적인 AI 홈 에이전트 모델로 공동주택 AX경쟁력 강화</h3>
+      <p class="summary">HDC랩스가 독자적인 AI 홈 에이전트 모델을 통해 공동주택 AX 경쟁력을 강화하고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 이종 산업 간 AI 에이전트 적용 방식을 모니터링하여 홈/라이프스타일과 결합된 보험 상품 연계 가능성을 탐색할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-24</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9JX1RicWUwTUZKQzJ6SUN3NXByNHZwR0lRRWU3dC1iNDlEdkFFUWUzTFFEbzktM2ZLeW9WXzBSbWZwYjFtMVN6YjlDOGdZdw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+</div>
+<div id="noresult">조건에 맞는 기사가 없습니다.</div>
+
+<footer>
+  THE AI · AX BRIEFING · 매일 자동 갱신 · powered by Gemini<br>
+  최종 생성 2026-12-25 11:04
+</footer>
+
+
+<script>
+  let curCat = 'all';
+  function applyFilters(){
+    const q = (document.getElementById('q').value || '').toLowerCase().trim();
+    const filtering = (curCat !== 'all') || (q !== '');
+    const t5 = document.getElementById('top5wrap');
+    if(t5) t5.style.display = filtering ? 'none' : '';
+    let shown = 0;
+    document.querySelectorAll('.card').forEach(function(c){
+      const okCat = curCat === 'all' || c.dataset.category === curCat;
+      const okQ = !q || (c.dataset.text || '').includes(q);
+      let show = okCat && okQ;
+      // 기본 화면에서는 TOP5 기사는 그리드에서 숨겨 중복 방지 (필터 시엔 함께 검색)
+      if(!filtering && c.classList.contains('is-top5')) show = false;
+      c.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    document.getElementById('noresult').style.display = (filtering && shown===0) ? 'block' : 'none';
+  }
+  document.querySelectorAll('.filter-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      curCat = b.dataset.cat;
+      applyFilters();
+    });
+  });
+  document.addEventListener('DOMContentLoaded', applyFilters);
+</script>
+
+</div></body></html>
