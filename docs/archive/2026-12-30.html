@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily AI/AX Briefing — 2026-12-30</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f6; --paper:#ffffff; --ink:#17181c; --mut:#6b7280;
+  --line:#e7e8ec; --accent:#4f46e5; --accent-soft:#eef0ff; --star:#e0a80d;
+  --tag:#eef1f6; --tagink:#3f4657;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+
+/* 신문 제호 */
+.masthead{text-align:center;padding:46px 0 20px;border-bottom:3px double var(--ink)}
+.masthead .kicker{font-size:12px;letter-spacing:4px;color:var(--mut);
+  text-transform:uppercase;margin-bottom:13px}
+.masthead h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;font-weight:700;
+  margin:0;letter-spacing:-1px}
+.masthead .date{margin-top:13px;color:#333;font-size:14px;font-family:Georgia,serif;font-style:italic}
+.masthead .date b{font-style:normal;font-weight:600}
+
+/* 툴바 */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.toolbar input[type=date],.search{font-family:inherit;font-size:13px;padding:8px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.search{min-width:220px}
+.tools a{font-size:13px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);color:var(--ink)}
+.tools a:hover{border-color:var(--accent);text-decoration:none}
+.tools a.disabled{opacity:.35;pointer-events:none}
+.tools a.latest{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 섹션 라벨 */
+.section-label{display:flex;align-items:center;gap:14px;margin:34px 0 14px;
+  font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.section-label .accent{color:var(--accent)}
+.section-label:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 총평 */
+.overview{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:14px;padding:20px 24px;margin:24px 0 0}
+.overview h2{margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent);font-weight:700}
+.overview p{margin:0;color:#2c2c2c;font-size:15.5px}
+
+/* TOP 5 MUST READ */
+.top5{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 26px;
+  box-shadow:0 4px 20px rgba(30,30,70,.05)}
+.t5{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.t5:last-child{border-bottom:none}
+.t5 .rank{font-family:Georgia,serif;font-size:36px;font-weight:700;line-height:1;
+  color:var(--accent);min-width:50px;text-align:center}
+.t5 .rbody{flex:1;min-width:0}
+.t5 .m5{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.t5 h4{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.t5 h4 a{color:var(--ink)}.t5 h4 a:hover{color:var(--accent)}
+.t5 .why5{font-size:13.5px;color:#4a5064;line-height:1.6}
+.t5 .why5 b{color:var(--accent)}
+
+/* 태그 · 별점 */
+.tag{background:var(--tag);color:var(--tagink);font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:6px;letter-spacing:.3px;text-transform:uppercase}
+.stars{color:var(--star);font-size:13px;letter-spacing:1px}
+.stars .off{color:#dcd9d0}
+.src{color:var(--mut);font-size:12px}
+
+/* 매거진 그리드 */
+.gridhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.filter-btn{cursor:pointer;font-size:12.5px;padding:6px 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--paper);color:var(--tagink);font-family:inherit;transition:.12s}
+.filter-btn:hover{border-color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.card:hover{box-shadow:0 8px 26px rgba(30,30,70,.09);border-color:#d6d9f0}
+.card .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.card h3{margin:2px 0 10px;font-size:19px;line-height:1.4;font-weight:800;letter-spacing:-.01em}
+.summary{margin:0 0 14px;color:#3a3a3a;font-size:14.5px;flex:1}
+.why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  padding:11px 14px;font-size:13.5px;color:#33385a}
+.why b{color:var(--accent)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:13px;
+  padding-top:12px;border-top:1px solid var(--line)}
+.readmore{font-size:12.5px;font-weight:700}.readmore:after{content:" \2192"}
+#noresult{display:none;color:var(--mut);text-align:center;padding:40px 0}
+
+footer{margin-top:50px;padding-top:22px;border-top:3px double var(--ink);
+  color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+
+@media (max-width:760px){
+  .masthead h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  .search{min-width:130px;flex:1}
+  .filters{margin-left:0;width:100%}
+  .t5 .rank{font-size:28px;min-width:38px}
+}
+@media print{
+  .toolbar,.filters,.readmore{display:none}
+  .card{break-inside:avoid;box-shadow:none}.top5{box-shadow:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">AX Strategy · Daily Intelligence</div>
+  <h1>The AI · AX Briefing</h1>
+  <div class="date"><b>2026년 12월 30일 수요일</b> · 총 30건 · 중요도순</div>
+</header>
+
+
+    <div class="toolbar">
+      <div class="tools">
+        <input type="date" value="2026-12-30" min="2026-07-01" max="2026-12-30" onchange="goDate(this.value)">
+        <a href="2026-12-29.html">◀ 이전</a><a class="disabled">다음 ▶</a>
+        <a class="latest" href="../index.html">최신</a>
+      </div>
+      <div class="tools">
+        <input type="text" class="search" id="q" placeholder="🔍 키워드 검색..." oninput="applyFilters()">
+      </div>
+    </div>
+    <script>
+      const DATES = ["2026-12-30", "2026-12-29", "2026-12-28", "2026-12-27", "2026-12-26", "2026-12-25", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26", "2026-09-25", "2026-09-24", "2026-09-23", "2026-09-22", "2026-09-21", "2026-09-20", "2026-09-19", "2026-09-18", "2026-09-17", "2026-09-16", "2026-09-15", "2026-09-14", "2026-09-13", "2026-09-12", "2026-09-11", "2026-09-10", "2026-09-09", "2026-09-08", "2026-09-07", "2026-09-06", "2026-09-05", "2026-09-04", "2026-09-03", "2026-09-02", "2026-09-01", "2026-08-31", "2026-08-30", "2026-08-29", "2026-08-28", "2026-08-27", "2026-08-26", "2026-08-25", "2026-08-24", "2026-08-23", "2026-08-22", "2026-08-21", "2026-08-20", "2026-08-19", "2026-08-18", "2026-08-17", "2026-08-16", "2026-08-15", "2026-08-14", "2026-08-13", "2026-08-12", "2026-08-11", "2026-08-10", "2026-08-09", "2026-08-08", "2026-08-07", "2026-08-06", "2026-08-05", "2026-08-04", "2026-08-03", "2026-08-02", "2026-08-01", "2026-07-31", "2026-07-30", "2026-07-29", "2026-07-28", "2026-07-27", "2026-07-26", "2026-07-25", "2026-07-24", "2026-07-23", "2026-07-22", "2026-07-21", "2026-07-20", "2026-07-19", "2026-07-18", "2026-07-17", "2026-07-16", "2026-07-15", "2026-07-14", "2026-07-13", "2026-07-12", "2026-07-11", "2026-07-10", "2026-07-09", "2026-07-08", "2026-07-07", "2026-07-06", "2026-07-05", "2026-07-04", "2026-07-03", "2026-07-02", "2026-07-01"];
+      const BASE = "";
+      function goDate(d){
+        if(!d) return;
+        if(DATES.includes(d)){ location.href = BASE + d + ".html"; }
+        else { alert("해당 날짜의 브리핑이 없습니다."); }
+      }
+    </script>
+
+<section class="overview">
+  <h2>오늘의 총평</h2>
+  <p>오늘의 주요 뉴스는 금융권과 정부의 AI 에이전트 도입 본격화 및 관련 보안·규제 이슈에 집중되어 있습니다. 금융위원회는 내년 1분기부터 AI 에이전트를 통한 계좌 이체 및 결제 실증에 착수할 예정이며, 금융보안원과 해외 당국은 보안 및 비밀번호 공유 차단 등 리스크 관리를 강조하고 있습니다. 또한 국내 대기업과 금융·보험사들은 내부 업무 효율화와 설계사 영업 지원을 위한 AI 에이전트 도입을 가속화하고 있습니다.</p>
+</section>
+
+<div id="top5wrap">
+  <div class="section-label"><span class="accent">TOP 5</span> · MUST READ</div>
+  <div class="top5">
+        <div class="t5">
+          <div class="rank">01</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">전자신문</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBfNFRaR0d2RFpBc3dodm1qeHZzUjZwMlEzUnhjQ3NVdjlNSnpQMnBCQktVTmFCY3l6WlhqeW5ZUjE2ZElHblVOQmRlbkxGZw?oc=5" target="_blank" rel="noopener">내년 1분기 금융 AI 에이전트 실증…본인계좌 이체·결제부터</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 당사의 미래 금융 플랫폼 전략에서 AI 에이전트 기반 자산관리 및 결제 서비스 선점을 위한 실증 참여 및 선제적 아키텍처 설계를 서둘러야 합니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">02</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">디지털투데이</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE03WEl5WFU5M3gxcHV0RTZicmpZb1oxMzRhbkE5VEl2cnlCRWhrSHFuLXJMUnNzd3A0OEtvTzlDQ0d0V1R0cGFkVlpNMG5nVGZNZVYtMFZPdHZueUNXMnUya2hta29ySUk2d2hLYUVpRHFkRDg?oc=5" target="_blank" rel="noopener">금융위, 내년 1분기 AI 에이전트 금융거래 실증 착수</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 당사가 규제 변화에 발맞추어 혁신금융서비스 지정 등을 통해 차세대 AI 에이전트 서비스를 선제적으로 테스트할 기회입니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">03</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">디지털애셋</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5INFIxR1pXdG9pbl9QWFhVMFpvazBqTlF5RUZPZmVLOEZGTDZqNmRiV1hvVjh0aVByTEhMQVl0cW9EcHR6RWVVYno4cHpLX0duOV9jXzIyVzdGNmZVT2hzWUtJaDdfMEd3YjNHMVNiSVR1dw?oc=5" target="_blank" rel="noopener">금융위, 내년 1분기 AI 에이전트 계좌이체·결제 실증 착수</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 실증 사업의 주요 룰과 가이드라인을 면밀히 분석하여 당사의 에이전트 기반 송금·결제 서비스 기획에 반영해야 합니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">04</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">이투데이</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5GVGRta3g1S0JBMU1QVmh2MkI1MVJPT1RrOUtobjRpdFAwRFJQS3Q2OW9fZkUzNWdNMkhCMGtycFY5bFpkOXhVYU1Nek12V1hSaHhtTg?oc=5" target="_blank" rel="noopener">금융위, AI 에이전트에 ‘내 계좌 이체·결제’부터 맡긴다</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 고객 인증, 한도 설정, 책임 소재 등 서비스 운영 관점의 리스크 관리 체계를 사전에 탄탄히 구축해야 합니다.</div>
+          </div>
+        </div>
+        <div class="t5">
+          <div class="rank">05</div>
+          <div class="rbody">
+            <div class="m5"><span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+              <span class="src">바이라인네트워크</span></div>
+            <h4><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE83bzhxdTFuZWNJRXcycjZ5anowckVTOTlIU0xLbnloUnU1QzkwaUxOZzFTTVNzbmVTS1ZEa29NU19uZDdyMGNzMEt6MFNmMVU?oc=5" target="_blank" rel="noopener">금융보안원, 내년 금융권 AI 에이전트 보안 점검 기준 강화</a></h4>
+            <div class="why5"><b>왜 읽어야 하나</b> · 당사가 개발·운영 중이거나 예정인 모든 금융 AI 에이전트 서비스가 금보원의 강화된 보안 기준을 충족하도록 사전 점검 체계를 마련해야 합니다.</div>
+          </div>
+        </div></div>
+</div>
+
+<div class="section-label gridhead">
+  전체 브리핑
+  <div class="filters"><button class="filter-btn active" data-cat="all">전체 30</button><button class="filter-btn" data-cat="AI Agent">AI Agent 11</button><button class="filter-btn" data-cat="금융 AI">금융 AI 10</button><button class="filter-btn" data-cat="AX">AX 5</button><button class="filter-btn" data-cat="규제·정책">규제·정책 2</button><button class="filter-btn" data-cat="보험 AI">보험 AI 1</button><button class="filter-btn" data-cat="AI">AI 1</button></div>
+</div>
+<div class="grid">
+
+    <article class="card is-top5" data-category="금융 AI" data-text="내년 1분기 금융 ai 에이전트 실증…본인계좌 이체·결제부터 금융위원회가 내년 1분기부터 본인 계좌 이체와 결제를 중심으로 한 금융 ai 에이전트 실증 사업에 착수한다. 단순 상담을 넘어 실제 금융 거래를 수행하는 에이전트 도입의 첫걸음이 될 전망이다. 당사의 미래 금융 플랫폼 전략에서 ai 에이전트 기반 자산관리 및 결제 서비스 선점을 위한 실증 참여 및 선제적 아키텍처 설계를 서둘러야 합니다. 금융 ai 전자신문">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>내년 1분기 금융 AI 에이전트 실증…본인계좌 이체·결제부터</h3>
+      <p class="summary">금융위원회가 내년 1분기부터 본인 계좌 이체와 결제를 중심으로 한 금융 AI 에이전트 실증 사업에 착수한다. 단순 상담을 넘어 실제 금융 거래를 수행하는 에이전트 도입의 첫걸음이 될 전망이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사의 미래 금융 플랫폼 전략에서 AI 에이전트 기반 자산관리 및 결제 서비스 선점을 위한 실증 참여 및 선제적 아키텍처 설계를 서둘러야 합니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBfNFRaR0d2RFpBc3dodm1qeHZzUjZwMlEzUnhjQ3NVdjlNSnpQMnBCQktVTmFCY3l6WlhqeW5ZUjE2ZElHblVOQmRlbkxGZw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="금융 AI" data-text="금융위, 내년 1분기 ai 에이전트 금융거래 실증 착수 금융위원회가 내년 1분기 ai 에이전트의 금융거래 실증에 돌입한다고 밝혔다. 규제샌드박스 등을 통해 제도권 내 허용 범위를 넓혀가는 모양새다. 당사가 규제 변화에 발맞추어 혁신금융서비스 지정 등을 통해 차세대 ai 에이전트 서비스를 선제적으로 테스트할 기회입니다. 금융 ai 디지털투데이">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>금융위, 내년 1분기 AI 에이전트 금융거래 실증 착수</h3>
+      <p class="summary">금융위원회가 내년 1분기 AI 에이전트의 금융거래 실증에 돌입한다고 밝혔다. 규제샌드박스 등을 통해 제도권 내 허용 범위를 넓혀가는 모양새다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사가 규제 변화에 발맞추어 혁신금융서비스 지정 등을 통해 차세대 AI 에이전트 서비스를 선제적으로 테스트할 기회입니다.</div>
+      <div class="meta">
+        <span class="src">디지털투데이 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE03WEl5WFU5M3gxcHV0RTZicmpZb1oxMzRhbkE5VEl2cnlCRWhrSHFuLXJMUnNzd3A0OEtvTzlDQ0d0V1R0cGFkVlpNMG5nVGZNZVYtMFZPdHZueUNXMnUya2hta29ySUk2d2hLYUVpRHFkRDg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="금융 AI" data-text="금융위, 내년 1분기 ai 에이전트 계좌이체·결제 실증 착수 금융위가 계좌이체와 결제 기능을 포함한 ai 에이전트 금융거래 실증을 내년 1분기에 진행한다. 금융 생활 전반의 자동화가 가시화되고 있다. 실증 사업의 주요 룰과 가이드라인을 면밀히 분석하여 당사의 에이전트 기반 송금·결제 서비스 기획에 반영해야 합니다. 금융 ai 디지털애셋">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>금융위, 내년 1분기 AI 에이전트 계좌이체·결제 실증 착수</h3>
+      <p class="summary">금융위가 계좌이체와 결제 기능을 포함한 AI 에이전트 금융거래 실증을 내년 1분기에 진행한다. 금융 생활 전반의 자동화가 가시화되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 실증 사업의 주요 룰과 가이드라인을 면밀히 분석하여 당사의 에이전트 기반 송금·결제 서비스 기획에 반영해야 합니다.</div>
+      <div class="meta">
+        <span class="src">디지털애셋 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMickFVX3lxTE5INFIxR1pXdG9pbl9QWFhVMFpvazBqTlF5RUZPZmVLOEZGTDZqNmRiV1hvVjh0aVByTEhMQVl0cW9EcHR6RWVVYno4cHpLX0duOV9jXzIyVzdGNmZVT2hzWUtJaDdfMEd3YjNHMVNiSVR1dw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="금융 AI" data-text="금융위, ai 에이전트에 ‘내 계좌 이체·결제’부터 맡긴다 금융위가 ai 에이전트에게 내 계좌 이체와 결제 업무를 허용하는 실증에 나선다. ai가 사용자의 자산을 직접 움직이는 시대가 열리고 있다. 고객 인증, 한도 설정, 책임 소재 등 서비스 운영 관점의 리스크 관리 체계를 사전에 탄탄히 구축해야 합니다. 금융 ai 이투데이">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>금융위, AI 에이전트에 ‘내 계좌 이체·결제’부터 맡긴다</h3>
+      <p class="summary">금융위가 AI 에이전트에게 내 계좌 이체와 결제 업무를 허용하는 실증에 나선다. AI가 사용자의 자산을 직접 움직이는 시대가 열리고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 고객 인증, 한도 설정, 책임 소재 등 서비스 운영 관점의 리스크 관리 체계를 사전에 탄탄히 구축해야 합니다.</div>
+      <div class="meta">
+        <span class="src">이투데이 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5GVGRta3g1S0JBMU1QVmh2MkI1MVJPT1RrOUtobjRpdFAwRFJQS3Q2OW9fZkUzNWdNMkhCMGtycFY5bFpkOXhVYU1Nek12V1hSaHhtTg?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card is-top5" data-category="금융 AI" data-text="금융보안원, 내년 금융권 ai 에이전트 보안 점검 기준 강화 금융보안원이 내년 금융권 ai 에이전트 보안 점검 기준을 대폭 강화할 방침이다. 자율 실행에 따른 보안 리스크에 대응하기 위한 조치다. 당사가 개발·운영 중이거나 예정인 모든 금융 ai 에이전트 서비스가 금보원의 강화된 보안 기준을 충족하도록 사전 점검 체계를 마련해야 합니다. 금융 ai 바이라인네트워크">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>금융보안원, 내년 금융권 AI 에이전트 보안 점검 기준 강화</h3>
+      <p class="summary">금융보안원이 내년 금융권 AI 에이전트 보안 점검 기준을 대폭 강화할 방침이다. 자율 실행에 따른 보안 리스크에 대응하기 위한 조치다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사가 개발·운영 중이거나 예정인 모든 금융 AI 에이전트 서비스가 금보원의 강화된 보안 기준을 충족하도록 사전 점검 체계를 마련해야 합니다.</div>
+      <div class="meta">
+        <span class="src">바이라인네트워크 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE83bzhxdTFuZWNJRXcycjZ5anowckVTOTlIU0xLbnloUnU1QzkwaUxOZzFTTVNzbmVTS1ZEa29NU19uZDdyMGNzMEt6MFNmMVU?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="보험 AI" data-text="김중현 메리츠화재 대표, 생성형 ai로 2만 n잡 설계사 고객 보장 분석·교육 지원 [보험사 ai 영업 혁신] 메리츠화재가 생성형 ai를 도입해 2만여 명의 n잡 설계사들의 고객 보장 분석 및 교육을 지원하는 영업 혁신에 나섰다. 설계사의 생산성 향상이 핵심이다. 당사의 영업 조직(설계사 및 영업즈)을 지원하는 생성형 ai 기반 보장 분석 및 코칭 시스템 구축의 모범 사례로 적극 벤치마킹해야 합니다. 보험 ai 한국금융신문">
+      <div class="top">
+        <span class="tag">보험 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>김중현 메리츠화재 대표, 생성형 AI로 2만 N잡 설계사 고객 보장 분석·교육 지원 [보험사 AI 영업 혁신]</h3>
+      <p class="summary">메리츠화재가 생성형 AI를 도입해 2만여 명의 N잡 설계사들의 고객 보장 분석 및 교육을 지원하는 영업 혁신에 나섰다. 설계사의 생산성 향상이 핵심이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사의 영업 조직(설계사 및 영업즈)을 지원하는 생성형 AI 기반 보장 분석 및 코칭 시스템 구축의 모범 사례로 적극 벤치마킹해야 합니다.</div>
+      <div class="meta">
+        <span class="src">한국금융신문 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMifEFVX3lxTE5HMmxYcmM1OXZyZDR2SV9vN1pFU2h3anBWR3B2YzRMODBuaUdkQ1c4U0NFRmZNT21sTmk5eFBRZDc3N1pVM1lNQnFDWEZVLXJhdUN3SkhNMUxHZnJZYWNERVdXb2t3akhWNlhSbWk2N0xPQWlydVl1YVN0Qm0?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="금융보안원, 금융권 ai 서비스 23개 보안 점검…ai 에이전트 공격 대응 강화 금융보안원이 금융권 ai 서비스 23개에 대한 보안 점검을 실시하며, 특히 ai 에이전트를 악용한 공격 대응을 대폭 강화한다. 당사가 준비 중인 ai 서비스들의 취약점을 사전에 차단하기 위해 금융보안원의 점검 항목을 선제적으로 자체 진단에 반영해야 합니다. 금융 ai 데일리시큐">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★★<span class="off"></span></span>
+      </div>
+      <h3>금융보안원, 금융권 AI 서비스 23개 보안 점검…AI 에이전트 공격 대응 강화</h3>
+      <p class="summary">금융보안원이 금융권 AI 서비스 23개에 대한 보안 점검을 실시하며, 특히 AI 에이전트를 악용한 공격 대응을 대폭 강화한다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사가 준비 중인 AI 서비스들의 취약점을 사전에 차단하기 위해 금융보안원의 점검 항목을 선제적으로 자체 진단에 반영해야 합니다.</div>
+      <div class="meta">
+        <span class="src">데일리시큐 · 2026-12-28</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9HTGRQaGlKRkVfWk9LcGFUckhfXzYwMjFIUEVWekg2RW1sTzVheHJJdDdiRER5S3JublQwZmtPR1p6X3BRQWp5ZXpmRHFzWnMydnJ0bHl2TFVmLVdqZVB5U2VpQzNYTk4zczBEUw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="규제·정책" data-text="英금융당국 &quot;ai 에이전트와 은행 비밀번호 공유하지 말아야&quot; 영국 금융당국이 사용자들이 ai 에이전트에 은행 비밀번호를 공유하지 않도록 경고하고 나섰다. 자율적인 금융 거래 중 발생할 수 있는 보안 및 계정 탈취 위험을 선제적으로 차단하기 위한 조치다. 국내 금융 ai 에이전트 서비스 기획 시, 고객 인증 및 비밀번호 입력 방식에 대한 엄격한 보안 가이드라인 준수와 소비자 교육 체계 마련이 필수적임을 시사합니다. 규제·정책 연합뉴스">
+      <div class="top">
+        <span class="tag">규제·정책</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>英금융당국 &quot;AI 에이전트와 은행 비밀번호 공유하지 말아야&quot;</h3>
+      <p class="summary">영국 금융당국이 사용자들이 AI 에이전트에 은행 비밀번호를 공유하지 않도록 경고하고 나섰다. 자율적인 금융 거래 중 발생할 수 있는 보안 및 계정 탈취 위험을 선제적으로 차단하기 위한 조치다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 국내 금융 AI 에이전트 서비스 기획 시, 고객 인증 및 비밀번호 입력 방식에 대한 엄격한 보안 가이드라인 준수와 소비자 교육 체계 마련이 필수적임을 시사합니다.</div>
+      <div class="meta">
+        <span class="src">연합뉴스 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5IbGtaZ1drVVU2VDlWajJHc2NUdDBFcjNHRl8za3JKQ0UybTRhVU9qRXdmWjRHZGVWS2EzX090emZiaTctMXd2VUx3c3dkdEs4cEllSzNqS2dPbXPSAWBBVV95cUxOMnh5S21kY0phLVMtX1J6RWxtMlVmekxrRFYyVUl3Y1hvRExaQ09ZdVNHSFZraGZieWRFSl9WeWNtZ1U5TlloVW9HT2VrQ2U2X3REUWs1SGw3UmVYOFpBd2s?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="ai로 계좌 이체·상품 가입까지?…금융권 ai 에이전트 도입 첫걸음 금융권이 계좌 이체와 상품 가입 등 핵심 금융 업무를 ai 에이전트에 맡기는 도입 단계에 진입했다. 기술 고도화에 따라 고객 경험 혁신 경쟁이 본격화되고 있다. 단순 챗봇을 넘어선 에이전틱 ai 기반의 상품 가입 프로세스 혁신을 당사 모바일 앱에 어떻게 구현할지 로드맵을 점검해야 합니다. 금융 ai kbs 뉴스">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>AI로 계좌 이체·상품 가입까지?…금융권 AI 에이전트 도입 첫걸음</h3>
+      <p class="summary">금융권이 계좌 이체와 상품 가입 등 핵심 금융 업무를 AI 에이전트에 맡기는 도입 단계에 진입했다. 기술 고도화에 따라 고객 경험 혁신 경쟁이 본격화되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 단순 챗봇을 넘어선 에이전틱 AI 기반의 상품 가입 프로세스 혁신을 당사 모바일 앱에 어떻게 구현할지 로드맵을 점검해야 합니다.</div>
+      <div class="meta">
+        <span class="src">KBS 뉴스 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBKYWl0RF9EM1FMUjRDUTF0NkhHT2ZsT3NSNnJzdlBNbnFEOXZ6VjNiU0w5Zi1MSW1xc2g4dWxSMk9UYktYamNoZHFLSHVQb3Bwc3dITlQ1NnAzTVpHc3NCc3dTcnRoQQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="은행 해킹도 무섭지만…재테크 맡긴 ai 에이전트도 위험하다 재테크와 금융 거래를 대행하는 ai 에이전트가 확산되면서 새로운 형태의 해킹 및 보안 위협이 대두되고 있다. 편리함 이면에 잠재된 시스템 취약점에 대한 우려가 커지는 상황이다. 에이전트 서비스 도입 시 사용자 자산 보호를 위한 다중 보안 장치와 이상거래탐지(fds) 연계 방안을 사전에 강구해야 합니다. ai agent 한국경제">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>은행 해킹도 무섭지만…재테크 맡긴 AI 에이전트도 위험하다</h3>
+      <p class="summary">재테크와 금융 거래를 대행하는 AI 에이전트가 확산되면서 새로운 형태의 해킹 및 보안 위협이 대두되고 있다. 편리함 이면에 잠재된 시스템 취약점에 대한 우려가 커지는 상황이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 에이전트 서비스 도입 시 사용자 자산 보호를 위한 다중 보안 장치와 이상거래탐지(FDS) 연계 방안을 사전에 강구해야 합니다.</div>
+      <div class="meta">
+        <span class="src">한국경제 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zUTJGd09CX0RQb3B2QU5JN204TWU3UGp5eG9PNVZFM1Z2TkxoVzZKbUpZcm5BMUNzV2FPNUZkWklRaUVnXzFwNElSc053eVJodXFGUWoxV1VkUQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="삼성전자, 업무용 ai 에이전트 첫 도입…ax 속도 삼성전자가 업무용 ai 에이전트를 전사적으로 도입하며 ax(ai 전환) 속도를 높이고 있다. 내부 임직원의 생산성 극대화를 위한 실질적용 사례가 늘고 있다. 타 산업 대기업의 내부 ax 성공 사례를 벤치마킹하여 당사 임직원을 위한 사내 업무 지원 ai 에이전트 고도화에 활용해야 합니다. ax 이데일리">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>삼성전자, 업무용 AI 에이전트 첫 도입…AX 속도</h3>
+      <p class="summary">삼성전자가 업무용 AI 에이전트를 전사적으로 도입하며 AX(AI 전환) 속도를 높이고 있다. 내부 임직원의 생산성 극대화를 위한 실질적용 사례가 늘고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 타 산업 대기업의 내부 AX 성공 사례를 벤치마킹하여 당사 임직원을 위한 사내 업무 지원 AI 에이전트 고도화에 활용해야 합니다.</div>
+      <div class="meta">
+        <span class="src">이데일리 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQUDdGZzR3OHZwRVM2ZklPRFhaaWRKcmEwbXhWQ1ktck5yaW9UT0FnYk5aWll4VUZVNUxSLVdPYjBwVnBPVkl1Y1JlSGNyWEM5RTNsZGxuUEktaUJqY1FwcTNGVlBnbWN4SUVmemFvY0dhQ2Uzdk43N0ZHVG1kSzQ5aw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="금융위, 내년 1분기 금융 ai 에이전트 실증 착수…이체·결제부터 적용 금융당국의 주도 하에 내년 1분기부터 이체와 결제 영역을 중심으로 금융 ai 에이전트 실증이 시작된다. 기술 실효성 검증이 본격화될 것이다. 오픈뱅킹 및 api 연계 환경에서 ai 에이전트가 수행할 수 있는 업무 범위를 정의하는 데 중요한 기준점이 됩니다. 금융 ai 블루밍비트">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융위, 내년 1분기 금융 AI 에이전트 실증 착수…이체·결제부터 적용</h3>
+      <p class="summary">금융당국의 주도 하에 내년 1분기부터 이체와 결제 영역을 중심으로 금융 AI 에이전트 실증이 시작된다. 기술 실효성 검증이 본격화될 것이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 오픈뱅킹 및 API 연계 환경에서 AI 에이전트가 수행할 수 있는 업무 범위를 정의하는 데 중요한 기준점이 됩니다.</div>
+      <div class="meta">
+        <span class="src">블루밍비트 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE1HNlRoQm9ZTkduN1ZyMThybEVEb3BtVGJyM3FFWWpGTFp2Y2hiZ3J6aTcyeHhHWlpGM2JpdEdpS2E5WE50X29OMVRlYmRLUGF1?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="ai 에이전트로 일반상거래 결제한다…금융위, 단계적 실증 추진 금융위가 ai 에이전트를 활용한 일반상거래 결제까지 단계적 실증을 추진한다. 금융과 상거래를 아우르는 에이전트 생태계가 조성되고 있다. 지불결제 시장에서 뱅킹·카드·보험을 아우르는 종합 금융 에이전트 플랫폼으로 진화하기 위한 장기 전략 수립이 필요합니다. 금융 ai 연합인포맥스">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>AI 에이전트로 일반상거래 결제한다…금융위, 단계적 실증 추진</h3>
+      <p class="summary">금융위가 AI 에이전트를 활용한 일반상거래 결제까지 단계적 실증을 추진한다. 금융과 상거래를 아우르는 에이전트 생태계가 조성되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 지불결제 시장에서 뱅킹·카드·보험을 아우르는 종합 금융 에이전트 플랫폼으로 진화하기 위한 장기 전략 수립이 필요합니다.</div>
+      <div class="meta">
+        <span class="src">연합인포맥스 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1CS1FNc1A5ZGwtLXdmWGZBUUtvbWMxdHhwU0YzY0dvRnY0bzJqZGNiSi1zNXdBbkdDY1lfMnR6Wm1HNGprOTlFb1JuM0VESXNicHFpRHJfWno0Z2lDTmpaQmNxV2toLTFtTlpiaFZnQS3SAXRBVV95cUxQdW5TNW5pVnFBa0pLR2NoODh4Tm41VWwxUHFXLTB6azgwR1J2Mm5wUGpuMXduR2dZUW42bUQ5R3pWSlROTEJpWWFHcThrQVMtb2hVX3JUc055UjdTQUxscEZVTGtFQnU5dW1HcEdsNUhsSFE5ZA?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="금융 AI" data-text="금융위, ai 에이전트 금융거래 내년 1분기 실증 내년 1분기 금융위의 ai 에이전트 금융거래 실증 계획이 확정되면서 업계의 관심이 집중되고 있다. 구체적인 가동 시점이 가시화되었다. 실증 결과에 따라 향후 금융권 ai 서비스의 법적·제도적 허용 범위가 결정되므로 태스크포스(tf) 차원의 모니터링이 필요합니다. 금융 ai 이데일리">
+      <div class="top">
+        <span class="tag">금융 AI</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>금융위, AI 에이전트 금융거래 내년 1분기 실증</h3>
+      <p class="summary">내년 1분기 금융위의 AI 에이전트 금융거래 실증 계획이 확정되면서 업계의 관심이 집중되고 있다. 구체적인 가동 시점이 가시화되었다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 실증 결과에 따라 향후 금융권 AI 서비스의 법적·제도적 허용 범위가 결정되므로 태스크포스(TF) 차원의 모니터링이 필요합니다.</div>
+      <div class="meta">
+        <span class="src">이데일리 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQV2NJUzliYlBBS21VQkVFSnJTMS1hTUYyMHpFRlBubktqRjNxc25TLVljbzQ4azhfUUlnNjh5dFFiM2NNcXZtUUU1TGI1c0pBd2NBbmIxcjhQY0s4Z2Zfa1BVNm5XdVVrMXgxSDI3Z0ZoZ3Y4YWVIcVdkRkRXbUpvYQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="2027년을 달굴 &#x27;ai 에이전트&#x27; 트렌드 | 미라클레터 2027년까지 ai 에이전트가 주요 기술 트렌드를 주도할 것으로 전망되며, 단순 챗봇을 넘어선 자율 수행 기능이 강조되고 있다. 향후 2~3년 내 당사의 디지털 및 ai 중기 전략 수립 시 에이전틱 ai를 핵심 축으로 설정해야 합니다. ai agent 매일경제">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>2027년을 달굴 &#x27;AI 에이전트&#x27; 트렌드 | 미라클레터</h3>
+      <p class="summary">2027년까지 AI 에이전트가 주요 기술 트렌드를 주도할 것으로 전망되며, 단순 챗봇을 넘어선 자율 수행 기능이 강조되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 향후 2~3년 내 당사의 디지털 및 AI 중기 전략 수립 시 에이전틱 AI를 핵심 축으로 설정해야 합니다.</div>
+      <div class="meta">
+        <span class="src">매일경제 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBBZzNIRDJfSXFsWGMyNXVubmlhNzluMEVhekxaSDJua0g1WGxHdVN0RHpzTE8zSXM1enl1LTlIenRXSTU5Y1dVY3NFVFlzSmZ1YUlN?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="동원그룹, ai 에이전트 200여개 도입…업무시간 35만 시간 절감 동원그룹이 200여 개의 ai 에이전트를 도입하여 연간 35만 시간의 업무 시간을 절감하는 성과를 거두었다. 현업 중심의 실질적 ax가 확산되고 있다. 당사 내 각 부서별 반복 업무를 발굴하고, 실질적인 시간 절감 효과를 낼 수 있는 맞춤형 사내 에이전트 발굴 방법론에 시사점을 줍니다. ax www.fetv.co.kr">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>동원그룹, AI 에이전트 200여개 도입…업무시간 35만 시간 절감</h3>
+      <p class="summary">동원그룹이 200여 개의 AI 에이전트를 도입하여 연간 35만 시간의 업무 시간을 절감하는 성과를 거두었다. 현업 중심의 실질적 AX가 확산되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사 내 각 부서별 반복 업무를 발굴하고, 실질적인 시간 절감 효과를 낼 수 있는 맞춤형 사내 에이전트 발굴 방법론에 시사점을 줍니다.</div>
+      <div class="meta">
+        <span class="src">www.fetv.co.kr · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmOTg2REh0Y3NLVDEwLUhDT1MzZ2N1d0VIX0NvTWEydE0yT1JNMU9wZE9wWjM0UEpndUc1TjEzcll6OTdIREtWcERValNaNjlPcWtCUmRicTFQeTY3YTE3Y1lDaW1VM3lS?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="[2027 ax 좌담회④] ai 에이전트 ‘옥석 가리기’ 본격화…수요기업 실익이 성패 가른다 ai 에이전트 시장이 본격적인 옥석 가리기 국면에 접어들었으며, 수요 기업의 명확한 실익 창출이 사업 성패를 가를 것으로 분석됐다. 단순 트렌드 좇기식 도입을 지양하고, 고객과 임직원에게 확실한 비즈니스 가치(roi)를 제공하는 에이전트 유스케이스 발굴에 집중해야 합니다. ai agent 테크월드">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>[2027 AX 좌담회④] AI 에이전트 ‘옥석 가리기’ 본격화…수요기업 실익이 성패 가른다</h3>
+      <p class="summary">AI 에이전트 시장이 본격적인 옥석 가리기 국면에 접어들었으며, 수요 기업의 명확한 실익 창출이 사업 성패를 가를 것으로 분석됐다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 단순 트렌드 좇기식 도입을 지양하고, 고객과 임직원에게 확실한 비즈니스 가치(ROI)를 제공하는 에이전트 유스케이스 발굴에 집중해야 합니다.</div>
+      <div class="meta">
+        <span class="src">테크월드 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFA1SUZBZXBfMXlGQmh0WnV5QXlkaFpNMnlxNlZ2c3F2aTNCWFpZYWFSaWJmMER6aGlDOVZTSEV5NEdNYkJMZzdlQkotQzhxT3NRNF9NVldveVd2cWhsYUtranpvWko0MUJN?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="[에이전틱 ai 맵 2026] 코스콤, 증권 원장 전환에 ai 에이전트…중소 증권사 공동 서비스 추진 코스콤이 증권 원장 전환에 ai 에이전트를 도입하고 중소 증권사를 위한 공동 서비스 추진에 나섰다. 금융 it 인프라의 에이전틱 전환이 시도되고 있다. 그룹 내 계열사 및 중소형 금융 자회사들에 적용할 수 있는 표준화된 ai 에이전트 기반 인프라 솔루션 사업 기회를 검토할 수 있습니다. ax it조선">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★★<span class="off">★</span></span>
+      </div>
+      <h3>[에이전틱 AI 맵 2026] 코스콤, 증권 원장 전환에 AI 에이전트…중소 증권사 공동 서비스 추진</h3>
+      <p class="summary">코스콤이 증권 원장 전환에 AI 에이전트를 도입하고 중소 증권사를 위한 공동 서비스 추진에 나섰다. 금융 IT 인프라의 에이전틱 전환이 시도되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 그룹 내 계열사 및 중소형 금융 자회사들에 적용할 수 있는 표준화된 AI 에이전트 기반 인프라 솔루션 사업 기회를 검토할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">IT조선 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE81TGVISzE5Yk5xcHJ0QmM0d3RMX1JUZ2p0SS1VdnRBRkw0ZnI3Qld6ak5neWxEbDVaM0s2MHVnLThBYldtaHNEN3pWY2lZMnJnTUI5WFVZeDVDbE94U2d4cGhnMm1WN0xER0I4RWNjaHfSAXRBVV95cUxPbzZLZkh1ekV0eHcwS1haTFBZMkttR1NoQ3FCeEhCbks0blBZR3BkR0xBUjNXYU9yT1BXQnl1SF9iUHJJN2FEdFR4OWg4bHZzSGV4a08teFBicTk3azM1MUZhbXRCcXVKbmVVZWFodFl0Z0Q3UQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="규제·정책" data-text="영국 금융당국, ai 에이전트에 은행 비밀번호 공유하지 말라고 경고 영국 금융당국이 ai 에이전트 활용 시 금융 보안 리스크를 경고하며 민감한 인증 정보 공유를 자제할 것을 권고했다. ai 자율성에 의존한 거래의 안전성 확보가 글로벌 화두로 떠올랐다. 글로벌 규제 동향을 모니터링하여 향후 국내 금융당국이 도입할 보안 규제 기준에 선제적으로 대응할 필요가 있습니다. 규제·정책 investing.com 한국어">
+      <div class="top">
+        <span class="tag">규제·정책</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>영국 금융당국, AI 에이전트에 은행 비밀번호 공유하지 말라고 경고</h3>
+      <p class="summary">영국 금융당국이 AI 에이전트 활용 시 금융 보안 리스크를 경고하며 민감한 인증 정보 공유를 자제할 것을 권고했다. AI 자율성에 의존한 거래의 안전성 확보가 글로벌 화두로 떠올랐다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 글로벌 규제 동향을 모니터링하여 향후 국내 금융당국이 도입할 보안 규제 기준에 선제적으로 대응할 필요가 있습니다.</div>
+      <div class="meta">
+        <span class="src">Investing.com 한국어 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1VOUxnTy04dHJXMFBJOWgyRDlCZWYxLUoyRlAzWDBidUZFRF80cmlrdE5sYm9nTzd0bHFFRVNkRXNWY3k1X2d6RHpFdFhBWFVYNWFEVkZjTnhraWg4bHEzdXpNTmhYWExtZzhZZjlYb2tkTEtaS2o0?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI" data-text="tta, ai 에이전트 시대 핵심 보안 표준 개발 한국정보통신기술협회(tta)가 ai 에이전트 시대에 대비한 핵심 보안 표준 개발에 착수했다. 표준화를 통해 안전한 에이전트 활용 생태계를 조성한다는 목표다. 향후 공공 및 금융 보안 표준에 부합하는 에이전트 아키텍처를 설계하는 데 tta 표준안을 선제적으로 참조해야 합니다. ai 전자신문">
+      <div class="top">
+        <span class="tag">AI</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>TTA, AI 에이전트 시대 핵심 보안 표준 개발</h3>
+      <p class="summary">한국정보통신기술협회(TTA)가 AI 에이전트 시대에 대비한 핵심 보안 표준 개발에 착수했다. 표준화를 통해 안전한 에이전트 활용 생태계를 조성한다는 목표다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 향후 공공 및 금융 보안 표준에 부합하는 에이전트 아키텍처를 설계하는 데 TTA 표준안을 선제적으로 참조해야 합니다.</div>
+      <div class="meta">
+        <span class="src">전자신문 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFB2QXZrT3JwUnJtSTVVWHdKZGNPRUNiRXNHeU5RY3hJZ3F6eW1tazljZXltT19CSHRwVjE5Z0tYNWhLYV9KVjZWNzdxRFN1QQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="삼성전자, 첫 업무용 ai 에이전트 도입...ds부문도 확대 예정 삼성전자가 첫 업무용 ai 에이전트를 도입하고 ds부문 등으로 적용을 확대한다. 기업 내부의 업무 혁신 속도가 한층 빨라지고 있다. 당사 임직원들의 생산성 향상을 위한 내부 업무용 생성형 ai 및 에이전트 도입 범위를 확장하는 자극제로 활용할 수 있습니다. ax 아이뉴스24">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>삼성전자, 첫 업무용 AI 에이전트 도입...DS부문도 확대 예정</h3>
+      <p class="summary">삼성전자가 첫 업무용 AI 에이전트를 도입하고 DS부문 등으로 적용을 확대한다. 기업 내부의 업무 혁신 속도가 한층 빨라지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사 임직원들의 생산성 향상을 위한 내부 업무용 생성형 AI 및 에이전트 도입 범위를 확장하는 자극제로 활용할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">아이뉴스24 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFAyZXNNZlpUZ1dhWUVlQ1lSMDZGQmliMWw2clJuZHdycTRkQnZibmg2c1BNNDFHVkJFcjR1bVZ6aUxxU2d0ZWd3MmhNcw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="ai가 구매 문의부터 교환·환불까지…채널코퍼레이션 개인용 ai 에이전트 ‘모모’ 1월 출시 채널코퍼레이션이 구매 문의부터 교환, 환불까지 처리하는 개인용 ai 에이전트 &#x27;모모&#x27;를 내년 1월 출시한다. 커머스 영역의 에이전트 상용화가 빨라지고 있다. 보험 계약 관리나 대고객 민원 처리 영역에서도 이와 유사한 복합 업무 처리형 에이전트를 선제적으로 기획할 필요가 있습니다. ai agent 뉴스탭">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>AI가 구매 문의부터 교환·환불까지…채널코퍼레이션 개인용 AI 에이전트 ‘모모’ 1월 출시</h3>
+      <p class="summary">채널코퍼레이션이 구매 문의부터 교환, 환불까지 처리하는 개인용 AI 에이전트 &#x27;모모&#x27;를 내년 1월 출시한다. 커머스 영역의 에이전트 상용화가 빨라지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 보험 계약 관리나 대고객 민원 처리 영역에서도 이와 유사한 복합 업무 처리형 에이전트를 선제적으로 기획할 필요가 있습니다.</div>
+      <div class="meta">
+        <span class="src">뉴스탭 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9OZnlHTXBfM0tmRDRsOTVxREdnbEtHSi11QnI0SW9EdjlCNGg4cTQwdVdaOE0wd1g3QWpyYVZSVWVvY2E2Z3NzaHRQQUNNXzk2aDQ2ejd6bmtRcHpGcFpJek5feDk2cVRReGtFcw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="채널코퍼레이션, 개인용 ai 에이전트 시장 진출...1월 ‘모모’ 출시 채널코퍼레이션의 개인용 ai 에이전트 &#x27;모모&#x27; 출시를 통해 기업용·개인용 ai 에이전트 시장 경쟁이 격화되고 있다. 다양한 서드파티 에이전트 서비스 출현에 맞춰, 당사의 금융 플랫폼이 이들과 연동되거나 차별화할 수 있는 전략을 고민해야 합니다. ai agent 디지털투데이">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>채널코퍼레이션, 개인용 AI 에이전트 시장 진출...1월 ‘모모’ 출시</h3>
+      <p class="summary">채널코퍼레이션의 개인용 AI 에이전트 &#x27;모모&#x27; 출시를 통해 기업용·개인용 AI 에이전트 시장 경쟁이 격화되고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 다양한 서드파티 에이전트 서비스 출현에 맞춰, 당사의 금융 플랫폼이 이들과 연동되거나 차별화할 수 있는 전략을 고민해야 합니다.</div>
+      <div class="meta">
+        <span class="src">디지털투데이 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9Qc0NGSHhGUTVDYy1RZ2dRa0FNOFd6VVVsWjVfSXpfMU9HbTc5SndtMXRyaTlpb1VfcWhnMk0wZWlEVlJXWXQxT2R6UF9GZnZ5emRFQ1lGS1NpeEItOHVFUkowRWVZd3g2ZkNRcWVHSURNVXc?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="&quot;기업이 반기는 ai 문의 만든다&quot;…채널코퍼레이션, ai 에이전트 &#x27;모모&#x27; 1월 출시 기업들이 선호하는 맞춤형 ai 문의 처리 솔루션으로서 ai 에이전트의 효용성이 부각되며 관련 제품 출시가 이어지고 있다. 고객센터(cs) 운영 효율화를 위한 차세대 ai 상담 에이전트 고도화에 참고할 만한 시장 트렌드입니다. ai agent 아주경제">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>&quot;기업이 반기는 AI 문의 만든다&quot;…채널코퍼레이션, AI 에이전트 &#x27;모모&#x27; 1월 출시</h3>
+      <p class="summary">기업들이 선호하는 맞춤형 AI 문의 처리 솔루션으로서 AI 에이전트의 효용성이 부각되며 관련 제품 출시가 이어지고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 고객센터(CS) 운영 효율화를 위한 차세대 AI 상담 에이전트 고도화에 참고할 만한 시장 트렌드입니다.</div>
+      <div class="meta">
+        <span class="src">아주경제 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1RQ3pwbU1PN3Z6WFdtTW5nbkdQU0JhUE1Rem9NZ2dTM0VhTnhETkRxSE5aRHRwazlqYzYzQnBMRkx4dUdYSnhTSG00QWZQNUlUeVFMZ0dqZ0xUZw?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="제논, 개인용 ai 에이전트 베타 서비스 돌입…내년 2월 정식 출시 제논이 개인용 ai 에이전트 베타 서비스를 시작하며 내년 2월 정식 출격을 예고했다. 개인화된 ai 비서 서비스 시장이 빠르게 성장 중이다. 초개인화된 금융·보험 비서 서비스를 제공하기 위한 기술적 완성도와 사용자 인터페이스(ui/ux) 트렌드를 모니터링해야 합니다. ai agent chosunbiz">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>제논, 개인용 AI 에이전트 베타 서비스 돌입…내년 2월 정식 출시</h3>
+      <p class="summary">제논이 개인용 AI 에이전트 베타 서비스를 시작하며 내년 2월 정식 출격을 예고했다. 개인화된 AI 비서 서비스 시장이 빠르게 성장 중이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 초개인화된 금융·보험 비서 서비스를 제공하기 위한 기술적 완성도와 사용자 인터페이스(UI/UX) 트렌드를 모니터링해야 합니다.</div>
+      <div class="meta">
+        <span class="src">Chosunbiz · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNRURGQUh2VmozeXE3RFZ0Qk5pbUhwWEI1WHZaQzNfN1RoTFJlWHA5QnN4WXcxVUVCYkFoLW54eXVLWDVXTk9YWTJzRU8xdFI2YWE4aHNGUVRDemNxZWx3OVo0VlpaSzVwaDJEVkRqRm53Y1ZVQ0VMWjhTSUZqc0lxZ0V30gGWAUFVX3lxTE43Uy1IcDR4U212TV9aNFFyYllxaGZBcVRUMjFLRnZYcXVjUWNTbGhadXItRlpNNHhlTUtscGM3UVQxMjBlVVFDeTNZMXRsLXRGOGxjdXlhd0pnMWZWYWFtZzN1OUE2Y0VMWkREaldvWXNhZ1JlQkFWMEQ0bzVzaDV0OGVVRmRTTUxfYUlhSm5KcWI4bjNxUQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="메가존클라우드, 클라우드 운영 넘어 ‘ai 에이전트 통합관리’…공공 ax 시장 겨냥 메가존클라우드가 클라우드 운영을 넘어 ai 에이전트 통합관리 솔루션을 선보이며 공공 ax 시장 공략에 나섰다. 사내 다수의 ai 에이전트를 효율적으로 모니터링하고 운영(llmops/agentops)하기 위한 통합 관리 인프라 도입 검토에 참고할 수 있습니다. ai agent 테크월드">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>메가존클라우드, 클라우드 운영 넘어 ‘AI 에이전트 통합관리’…공공 AX 시장 겨냥</h3>
+      <p class="summary">메가존클라우드가 클라우드 운영을 넘어 AI 에이전트 통합관리 솔루션을 선보이며 공공 AX 시장 공략에 나섰다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 사내 다수의 AI 에이전트를 효율적으로 모니터링하고 운영(LLMOps/AgentOps)하기 위한 통합 관리 인프라 도입 검토에 참고할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">테크월드 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE03MEc1dlRBQnV5V2lRZ3NRLVhmVlByWEFGbFpPU2lFb2RmRjh1bjBjcS1KbWFRbXdQTm1hTHJ5Y1NfZjRQSEpYM3FSR0pNRTRGc1BRTldwSmRONENRTWFQUTZhT0xWeENk?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="화장품 제조에 ai 에이전트 적용…코스메카코리아, 36개 협력사에 기술 공유 코스메카코리아가 화장품 제조 공정에 ai 에이전트를 적용하고 36개 협력사에 기술을 공유하는 상생 경영을 펼치고 있다. 제조업뿐만 아니라 금융·보험 생태계 내 협력업체 및 계열사 간 ax 노하우 공유 모델을 구상하는 데 시사점을 줍니다. ai agent 뉴스탭">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>화장품 제조에 AI 에이전트 적용…코스메카코리아, 36개 협력사에 기술 공유</h3>
+      <p class="summary">코스메카코리아가 화장품 제조 공정에 AI 에이전트를 적용하고 36개 협력사에 기술을 공유하는 상생 경영을 펼치고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 제조업뿐만 아니라 금융·보험 생태계 내 협력업체 및 계열사 간 AX 노하우 공유 모델을 구상하는 데 시사점을 줍니다.</div>
+      <div class="meta">
+        <span class="src">뉴스탭 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9nS2ZybERmZGVleEw5VUlwektVd3VtcWFQaGNVYkhZVHJLYVNQRFNBVjMwT3VjUmFZMl9UdEd4aWtHY2VxWnRBSzVacUtkazBfOFd5elVJNHhqMldyeDhmWkIwVWE5eEhyeXA1OA?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AX" data-text="im금융, ai 전환·자금시장 강화 위해 kt ds·국민은행 출신 영입 im금융이 ai 전환과 자금시장 강화를 위해 외부 it 및 금융 전문가를 대거 영입했다. 조직 개편을 통한 ax 역량 내재화에 주력하고 있다. 금융권 내 ai 전환 경쟁 심화 속에서 전문 인력 확보와 조직 체계 개편이 어떻게 이루어지고 있는지 트렌드를 파악할 수 있습니다. ax 뉴스웍스">
+      <div class="top">
+        <span class="tag">AX</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>iM금융, AI 전환·자금시장 강화 위해 KT DS·국민은행 출신 영입</h3>
+      <p class="summary">iM금융이 AI 전환과 자금시장 강화를 위해 외부 IT 및 금융 전문가를 대거 영입했다. 조직 개편을 통한 AX 역량 내재화에 주력하고 있다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 금융권 내 AI 전환 경쟁 심화 속에서 전문 인력 확보와 조직 체계 개편이 어떻게 이루어지고 있는지 트렌드를 파악할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">뉴스웍스 · 2026-12-29</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5aTVZqM2ZfWERoTWRwaTl4RDROS0JGOHFCUVktTUZJYlpVU3IwV19GY1daQzNDeW1xWFA0MWdoYkVCZzIxNVNkRU1hU281Ry1yWG9MWnFaOUhrSmhRalFjT25aWTNkYW1QRWgwYmtOWdIBc0FVX3lxTE1Ld0IxYkVrRmRTcjhrS0VZamZGVEo4REQ5ZnZkdXFIQllqNXlfYnZ4SnQyOV9SdjF6N1JGdWd2RHNZRUlhbEt3M0M4SnNObWV4M0VBQWwzVUNBTGQ2QTNEV3UyaXRIeXlkSmc5MEpsQndOMTQ?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="인핸스, 서울대와 ai 에이전트 보안 기술 협력 인핸스가 서울대와 손잡고 ai 에이전트 보안 기술 공동 연구 및 협력에 나선다. 에이전트 자율성에 따른 보안 취약점 해결이 주요 목표다. 산학 협력을 통한 ai 에이전트 보안 원천 기술 확보 방안을 당사의 r&amp;d 전략에 참고할 수 있습니다. ai agent 뉴스1">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>인핸스, 서울대와 AI 에이전트 보안 기술 협력</h3>
+      <p class="summary">인핸스가 서울대와 손잡고 AI 에이전트 보안 기술 공동 연구 및 협력에 나선다. 에이전트 자율성에 따른 보안 취약점 해결이 주요 목표다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 산학 협력을 통한 AI 에이전트 보안 원천 기술 확보 방안을 당사의 R&amp;D 전략에 참고할 수 있습니다.</div>
+      <div class="meta">
+        <span class="src">뉴스1 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hcjR6ckRidjFCODF3X0pPWkhYa3lHNFNtNllpVjVSVTA0RmVCbGdKV3FNTG1RUU5SN1RDcTRxc0ZtSjd5NGxQc01scmJWX0NKVEdFWGoxVkJMbHVoYzNsWFZ5c2ptVXhX?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="AI Agent" data-text="코스메카코리아, 협력사 교류회 개최 · ai 에이전트 적용 사례 공유 코스메카코리아가 협력사 교류회를 열고 ai 에이전트 적용 우수 사례를 공유했다. 산업 전반으로 에이전트 도입 경험이 확산되는 중이다. 당사도 내부 ax 성공 사례를 발굴하여 사내외 이해관계자들과 공유하는 커뮤니티나 프로그램을 운영할 필요가 있습니다. ai agent 패션비즈">
+      <div class="top">
+        <span class="tag">AI Agent</span><span class="stars">★★★<span class="off">★★</span></span>
+      </div>
+      <h3>코스메카코리아, 협력사 교류회 개최 · AI 에이전트 적용 사례 공유</h3>
+      <p class="summary">코스메카코리아가 협력사 교류회를 열고 AI 에이전트 적용 우수 사례를 공유했다. 산업 전반으로 에이전트 도입 경험이 확산되는 중이다.</p>
+      <div class="why"><b>AX전략팀 관점</b> · 당사도 내부 AX 성공 사례를 발굴하여 사내외 이해관계자들과 공유하는 커뮤니티나 프로그램을 운영할 필요가 있습니다.</div>
+      <div class="meta">
+        <span class="src">패션비즈 · 2026-12-30</span>
+        <a class="readmore" href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE1YZEQ5VmphY0s2cXFQbkl2R1JyVmFRQW5MYUw4UUdINEV1dnNMMGZmeTRMTVpVRXZxOVlrbDc5SzBaOXdyWmZaNFI1aFBhWkRs?oc=5" target="_blank" rel="noopener">원문</a>
+      </div>
+    </article>
+</div>
+<div id="noresult">조건에 맞는 기사가 없습니다.</div>
+
+<footer>
+  THE AI · AX BRIEFING · 매일 자동 갱신 · powered by Gemini<br>
+  최종 생성 2026-12-30 11:22
+</footer>
+
+
+<script>
+  let curCat = 'all';
+  function applyFilters(){
+    const q = (document.getElementById('q').value || '').toLowerCase().trim();
+    const filtering = (curCat !== 'all') || (q !== '');
+    const t5 = document.getElementById('top5wrap');
+    if(t5) t5.style.display = filtering ? 'none' : '';
+    let shown = 0;
+    document.querySelectorAll('.card').forEach(function(c){
+      const okCat = curCat === 'all' || c.dataset.category === curCat;
+      const okQ = !q || (c.dataset.text || '').includes(q);
+      let show = okCat && okQ;
+      // 기본 화면에서는 TOP5 기사는 그리드에서 숨겨 중복 방지 (필터 시엔 함께 검색)
+      if(!filtering && c.classList.contains('is-top5')) show = false;
+      c.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    document.getElementById('noresult').style.display = (filtering && shown===0) ? 'block' : 'none';
+  }
+  document.querySelectorAll('.filter-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      curCat = b.dataset.cat;
+      applyFilters();
+    });
+  });
+  document.addEventListener('DOMContentLoaded', applyFilters);
+</script>
+
+</div></body></html>
